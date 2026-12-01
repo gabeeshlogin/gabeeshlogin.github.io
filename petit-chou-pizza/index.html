@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petit Chou Pizza · Walton on the Hill, Tadworth</title>
+<meta name="description" content="Fresh pizza, garlic bread and homemade tiramisu on Walton Street, Walton on the Hill. Collection, delivery and a 5-star rating.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24402a">
+<link rel="icon" href="img/logo-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#24402a;      /* banner green from the logo */
+  --leaf:#5d8f43;       /* cabbage leaf */
+  --mustard:#f2b844;    /* "Petit Chou" lettering */
+  --cream:#f4eddc;      /* logo background */
+  --blue:#3553b4;       /* the shopfront */
+  --ink:#1b231c;
+  --muted:#5b6457;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.02em}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--green);color:var(--cream)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px}
+.brand img{width:40px;height:40px;border-radius:50%;background:var(--cream)}
+.top nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;opacity:.85}
+.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.call-top{background:var(--mustard);color:var(--green);font-weight:700;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:15px;white-space:nowrap}
+@media(max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{background:var(--green);color:var(--cream);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 64px}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;color:var(--mustard)}
+.hero h1 span{display:block;color:var(--cream)}
+.hero p.lead{font-size:clamp(18px,2vw,21px);margin:22px 0 30px;max-width:30ch;color:#e6dfcc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:12px;font-size:16px;min-height:48px}
+.btn.order{background:var(--mustard);color:var(--green)}
+.btn.call{border:2px solid var(--cream);color:var(--cream)}
+.btn.map{border:2px solid #ffffff33;color:var(--cream)}
+.stars{margin-top:26px;font-size:15px;color:#d8d1bd}
+.stars b{color:var(--mustard);letter-spacing:2px;margin-right:6px}
+.hero-logo{position:relative;justify-self:center}
+.hero-logo img{width:min(430px,78vw);aspect-ratio:1;border-radius:50%;box-shadow:0 30px 60px #00000055}
+.hero-logo .tag{position:absolute;top:4%;right:-6%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;transform:rotate(5deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:36px 0 48px;gap:34px}.hero-logo{order:-1}.hero-logo img{width:min(300px,70vw)}}
+
+/* info strip */
+.strip{background:var(--blue);color:#fff}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;padding:16px 0;font-size:15px}
+.strip strong{font-weight:700}
+
+/* menu */
+section{padding:76px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(36px,5vw,58px);color:var(--green)}
+.sec-head p{color:var(--muted);max-width:42ch}
+.menu{display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.col{background:#fffaf0;border:1px solid #e3d9c2;border-radius:18px;padding:28px}
+.col h3{font-size:24px;color:var(--green);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.col h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--leaf)}
+.col.meat h3::before{background:#c2512f}
+.item{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px dashed #d9cdb1}
+.item:first-of-type{border-top:0}
+.item span{color:var(--muted);font-size:15px}
+.item b{font-weight:700}
+.price{font-weight:700;color:var(--green);white-space:nowrap}
+.stack{display:grid;gap:28px}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+@media(max-width:860px){.menu{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{background:#ebe2cb}
+.quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:22px}
+.q{background:var(--cream);border-radius:18px;padding:30px}
+.q.big{background:var(--green);color:var(--cream)}
+.q p{font-family:"Bricolage Grotesque";font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.q.big p{color:var(--mustard)}
+.q small{display:block;margin-top:16px;font-size:14px;opacity:.75}
+.q-side{display:grid;gap:22px}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.visit img{border-radius:20px;aspect-ratio:4/3;object-fit:cover}
+.visit h2{font-size:clamp(34px,4.6vw,54px);color:var(--green);margin-bottom:16px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:22px 0 28px}
+.visit dt{font-weight:700;color:var(--green)}
+.visit .btn.order{background:var(--green);color:var(--cream)}
+.visit .btn.call{border-color:var(--green);color:var(--green)}
+@media(max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--green);color:#cfc8b3;padding:34px 0 110px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* mobile action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--green);box-shadow:0 -6px 20px #0003}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px}
+.bar .o{background:var(--mustard);color:var(--green)}
+.bar .c{background:var(--cream);color:var(--green)}
+.bar .d{background:var(--blue);color:#fff}
+@media(max-width:760px){.bar{display:grid}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo-sm.png" alt="">Petit Chou Pizza</a>
+    <nav><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
+    <a class="call-top" href="tel:+441737949166">01737 949166</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Little shop. <span>Proper pizza.</span></h1>
+      <p class="lead">Fresh pizza, garlic bread and homemade tiramisu on Walton Street, Walton on the Hill. Collect from the shop or have it delivered.</p>
+      <div class="btns">
+        <a class="btn order" href="https://deliveroo.co.uk/menu/london/walton-on-the-hill-and-sandhill-wood/petit-chou-pizza-14-16-walton-street">Order online</a>
+        <a class="btn call" href="tel:+441737949166">Call to collect</a>
+      </div>
+      <p class="stars"><b>★★★★★</b>5.0 from 19 Google reviews</p>
+    </div>
+    <div class="hero-logo">
+      <img src="img/logo.png" alt="Petit Chou Pizza logo">
+      <span class="tag">Open until 10pm</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span><strong>16 Walton Street</strong>, Walton on the Hill, KT20 7RT</span>
+    <span><strong>Collection</strong> &amp; delivery</span>
+    <span><strong>5</strong> food hygiene rating</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The menu</h2>
+      <p>Everything made to order. Ask us about veggie swaps, extra toppings and family-size orders.</p>
+    </div>
+    <div class="menu">
+      <div class="stack">
+        <div class="col">
+          <h3>Vegetarian pizzas</h3>
+          <div class="item"><div><b>Margherita</b><br><span>Tomato, mozzarella, basil. The one our regulars rave about.</span></div><div class="price">£—</div></div>
+          <div class="item"><div><b>Olives &amp; capers</b><br><span>Tomato, mozzarella, black olives, capers.</span></div><div class="price">£—</div></div>
+          <div class="item"><div><b>Garden veg</b><br><span>Peppers, onion, mushroom, sweetcorn.</span></div><div class="price">£—</div></div>
+        </div>
+        <div class="col meat">
+          <h3>Meaty pizzas</h3>
+          <div class="item"><div><b>Pepperoni</b><br><span>Tomato, mozzarella, pepperoni.</span></div><div class="price">£—</div></div>
+          <div class="item"><div><b>Ham &amp; mushroom</b><br><span>Tomato, mozzarella, ham, mushroom.</span></div><div class="price">£—</div></div>
+          <div class="item"><div><b>Spicy one</b><br><span>Tomato, mozzarella, spicy sausage, chilli.</span></div><div class="price">£—</div></div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="col">
+          <h3>Sides &amp; dips</h3>
+          <div class="item"><div><b>Garlic bread</b><br><span>Plain, or with cheese.</span></div><div class="price">£—</div></div>
+          <div class="item"><div><b>Homemade dips</b><br><span>Garlic mayo, chilli, BBQ.</span></div><div class="price">£—</div></div>
+        </div>
+        <div class="col">
+          <h3>Homemade dessert</h3>
+          <div class="item"><div><b>Tiramisu</b><br><span>Made in the shop. Reviewers call it exceptional.</span></div><div class="price">£—</div></div>
+        </div>
+        <div class="col">
+          <h3>Soft drinks</h3>
+          <div class="item"><div><b>Cans &amp; bottles</b><br><span>Ask in store for today's choice.</span></div><div class="price">£—</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Preview: dishes and prices will be swapped for your exact menu before this goes live.</p>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><h2>What locals say</h2><p>5.0 stars on Google from 19 reviews.</p></div>
+    <div class="quotes">
+      <div class="q big"><p>“Excellent food, great service, and we’ll definitely be back!”</p><small>Google review</small></div>
+      <div class="q-side">
+        <div class="q"><p>“Owners and staff super friendly.”</p><small>Google review</small></div>
+        <div class="q"><p>Great value, speedy service, and a tiramisu people come back for.</p><small>What reviewers mention most</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <img src="img/shop.webp" alt="The blue Petit Chou Pizza shopfront on Walton Street" loading="lazy">
+    <div>
+      <h2>Find the blue shop on Walton Street</h2>
+      <p>Right in the village, a short walk from the Walton on the Hill pond and heath.</p>
+      <dl>
+        <dt>Address</dt><dd>16 Walton Street, Walton on the Hill, Tadworth KT20 7RT</dd>
+        <dt>Phone</dt><dd><a href="tel:+441737949166">01737 949166</a></dd>
+        <dt>Evenings</dt><dd>Open until 10pm</dd>
+      </dl>
+      <div class="btns">
+        <a class="btn order" href="https://www.google.com/maps/search/?api=1&query=Petit+Chou+Pizza+16+Walton+St+Tadworth">Get directions</a>
+        <a class="btn call" href="tel:+441737949166">Call us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Petit Chou Pizza · 16 Walton Street, Walton on the Hill KT20 7RT</span>
+    <span>Website by SitePilots</span>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a class="o" href="https://deliveroo.co.uk/menu/london/walton-on-the-hill-and-sandhill-wood/petit-chou-pizza-14-16-walton-street">Order</a>
+  <a class="c" href="tel:+441737949166">Call</a>
+  <a class="d" href="https://www.google.com/maps/search/?api=1&query=Petit+Chou+Pizza+16+Walton+St+Tadworth">Directions</a>
+</nav>
+</body>
+</html>
