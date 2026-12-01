@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crama Românească · Romanian restaurant, Reigate Hill</title>
+<meta name="description" content="Traditional Romanian food at the Bridge House Hotel on Reigate Hill. Ciorbă, sarmale, grills and mămăligă. Open Wednesday to Sunday from 12pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f4ecdf;
+  --linen:#fbf7f0;
+  --ink:#1f1814;
+  --ink-soft:#4a3e36;
+  --red:#a3201f;
+  --red-deep:#7d1716;
+  --brick:#b5654a;
+  --line:#dccfbd;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Work Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* the woven towel stripe, borrowed from the ștergare on their walls */
+.stergar{height:14px;background:
+  linear-gradient(var(--cream),var(--cream)) 0 0/100% 2px no-repeat,
+  repeating-linear-gradient(90deg,var(--red) 0 18px,var(--cream) 18px 22px,var(--ink) 22px 26px,var(--cream) 26px 30px,var(--red) 30px 34px,var(--cream) 34px 44px);
+  border-block:3px solid var(--red)}
+
+header.top{position:absolute;inset:0 0 auto 0;z-index:5;color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{font-family:"Young Serif",serif;font-size:22px;text-decoration:none;letter-spacing:.01em}
+.top nav{display:flex;gap:26px;font-size:15px}
+.top nav a{text-decoration:none;opacity:.92}
+.top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .call{border:1px solid rgba(255,255,255,.7);padding:8px 14px;border-radius:3px}
+
+.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;background:#2a1d17}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,9,.55) 0%,rgba(20,12,9,.05) 30%,rgba(20,12,9,.35) 55%,rgba(20,12,9,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-block:120px 54px}
+.hero h1{font-size:clamp(42px,7vw,86px);max-width:12ch}
+.hero p.lede{font-size:clamp(17px,2vw,20px);max-width:46ch;margin:18px 0 28px;color:#f3e8dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:3px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-deep)}
+.btn.ghost{border:1px solid rgba(255,255,255,.8);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.rating{margin-top:26px;font-size:15px;color:#eadccd}
+.rating b{color:#fff}
+
+/* intro */
+.intro{padding:72px 0 64px}
+.intro .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.intro h2{font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+.intro p{margin:0 0 14px;color:var(--ink-soft);max-width:56ch}
+.facts{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:16px}
+.facts div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:16px}
+.facts span:first-child{color:var(--ink-soft)}
+.facts span:last-child{text-align:right;font-weight:500}
+
+/* photo strip */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 8px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 clamp(220px,26vw,300px);scroll-snap-align:start}
+.strip img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:2px}
+.strip figcaption{font-size:14px;color:var(--ink-soft);padding-top:6px}
+
+/* menu */
+.menu{background:var(--linen);padding:80px 0 88px;margin-top:64px}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.menu-head h2{font-size:clamp(34px,5vw,54px)}
+.menu-head p{margin:0;color:var(--ink-soft);max-width:42ch;font-size:16px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--ink);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:0;font:inherit;font-weight:500;font-size:16px;padding:12px 16px;min-height:48px;cursor:pointer;color:var(--ink-soft);border-radius:3px 3px 0 0}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--linen)}
+.panel{display:none;padding-top:10px}
+.panel.on{display:block}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.dish h3{font-size:21px}
+.dish .en{grid-column:1/-1;color:var(--ink-soft);font-size:15.5px;margin:0;max-width:70ch}
+.dish .tag{font-size:13px;color:var(--red);font-weight:600;align-self:center;white-space:nowrap}
+.menu-note{margin-top:22px;font-size:15px;color:var(--ink-soft)}
+
+/* celebrations */
+.party{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:var(--ink);color:var(--cream)}
+.party img{width:100%;height:100%;object-fit:cover}
+.party .txt{padding:clamp(36px,6vw,80px);display:flex;flex-direction:column;justify-content:center}
+.party h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:18px}
+.party p{color:#d9cbbb;max-width:44ch;margin:0 0 14px}
+.party ul{padding:0;margin:8px 0 28px;list-style:none;display:grid;gap:8px}
+.party li{padding-left:22px;position:relative}
+.party li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:3px;background:var(--brick)}
+.party .btn.red{align-self:flex-start}
+
+/* reviews */
+.reviews{padding:84px 0}
+.reviews h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:8px}
+.reviews .sub{color:var(--ink-soft);margin:0 0 36px}
+.rv-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px 48px}
+.rv{margin:0;padding:22px 0;border-top:1px solid var(--line)}
+.rv.big{grid-row:span 2;border-top:2px solid var(--ink)}
+.rv.big blockquote{font-family:"Young Serif",serif;font-size:clamp(21px,2.3vw,26px);line-height:1.35}
+.rv blockquote{margin:0 0 12px;font-size:17px}
+.rv figcaption{font-size:14.5px;color:var(--ink-soft)}
+.rv figcaption b{color:var(--ink);font-weight:600}
+
+/* visit */
+.visit{background:var(--linen);padding:80px 0 96px}
+.visit .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.visit h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:22px}
+.hours{width:100%;border-collapse:collapse;margin:6px 0 26px;font-size:16px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.shut td{color:#9a8b7e}
+.addr{font-size:18px;margin:0 0 6px}
+.visit .small{color:var(--ink-soft);font-size:15.5px;margin:0 0 24px}
+.map{border:0;width:100%;height:100%;min-height:360px;filter:saturate(.8)}
+
+footer{background:var(--ink);color:#bfae9e;font-size:14px;padding:28px 0 96px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* phone bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;grid-template-columns:1fr 1fr 1fr;background:var(--ink);border-top:3px solid var(--red)}
+.bar a{min-height:58px;display:flex;align-items:center;justify-content:center;color:var(--cream);text-decoration:none;font-weight:600;font-size:15px}
+.bar a.call{background:var(--red);color:#fff}
+
+@media (max-width:860px){
+  .top nav{display:none}
+  .intro .wrap,.visit .wrap,.rv-grid{grid-template-columns:1fr;gap:32px}
+  .party{grid-template-columns:1fr}
+  .party img{height:300px}
+  .rv.big{grid-row:auto}
+  .bar{display:grid}
+  footer{padding-bottom:84px}
+  .hero .wrap{padding-bottom:40px}
+}
+@media (min-width:861px){footer{padding-bottom:28px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Crama Românească</a>
+    <nav>
+      <a href="#meniu">Menu</a>
+      <a href="#celebrations">Celebrations</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Find us</a>
+      <a class="call" href="tel:07736816618">07736 816618</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="img/room.webp" alt="Dining room at Crama Românească with a portrait of Mircea cel Mare and woven Romanian towels on the brick walls">
+  <div class="wrap">
+    <h1>Romanian food on Reigate Hill.</h1>
+    <p class="lede">Ciorbă with smântână, sarmale, grills and mămăligă, cooked the way it is at home. Inside the Bridge House Hotel, open Wednesday to Sunday from 12pm.</p>
+    <div class="btns">
+      <a class="btn red" href="tel:07736816618">Call to book a table</a>
+      <a class="btn ghost" href="#meniu">See the menu</a>
+    </div>
+    <p class="rating"><b>4.4 on Google</b> from 585 reviews · Free parking</p>
+  </div>
+</section>
+<div class="stergar"></div>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <h2>A proper Romanian crama, on the road to Brighton.</h2>
+      <p>The sign is in Romanian, the towels on the wall are woven, and the menu is the food people grow up with: tripe soup with sour cream and hot peppers, cabbage rolls with polenta, pork neck straight off the grill.</p>
+      <p>Come for a long lunch, a dinner with Romanian wine, or book the room for a christening or birthday. Leave space for the papanași.</p>
+    </div>
+    <div class="facts">
+      <div><span>Where</span><span>Bridge House Hotel, Reigate Hill, RH2 9RP</span></div>
+      <div><span>Open</span><span>Wed to Sun, from 12pm</span></div>
+      <div><span>Bookings</span><span><a href="tel:07736816618">07736 816618</a></span></div>
+      <div><span>Parking</span><span>Free, on site</span></div>
+      <div><span>Also</span><span>Delivery available</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Photos of dishes">
+  <figure><img src="img/tripe.webp" alt="Ciorbă de burtă with sour cream and a green chilli" loading="lazy"><figcaption>Ciorbă de burtă</figcaption></figure>
+  <figure><img src="img/polenta.webp" alt="Grilled pork with mămăligă and potatoes" loading="lazy"><figcaption>Off the grill, with mămăligă</figcaption></figure>
+  <figure><img src="img/antipasto.webp" alt="Platter of Romanian cold meats and salads" loading="lazy"><figcaption>Aperitiv platter</figcaption></figure>
+  <figure><img src="img/ceafa.webp" alt="Grilled pork neck with chips and pickles" loading="lazy"><figcaption>Ceafă la grătar</figcaption></figure>
+  <figure><img src="img/grill.webp" alt="Mixed grill platter with mici and sausages" loading="lazy"><figcaption>Mixed grill for the table</figcaption></figure>
+  <figure><img src="img/roastchicken.webp" alt="Roast chicken with polenta" loading="lazy"><figcaption>Roast chicken</figcaption></figure>
+  <figure><img src="img/beefsoup.webp" alt="Bowl of beef and vegetable soup" loading="lazy"><figcaption>Ciorbă de văcuță</figcaption></figure>
+  <figure><img src="img/pannacotta.webp" alt="Dessert with sour cream and dark berry jam" loading="lazy"><figcaption>Something sweet to finish</figcaption></figure>
+</div>
+
+<section class="menu" id="meniu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>Meniu</h2>
+      <p>A taste of what's on. Dishes change with the season, so ring us for today's specials and prices.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-p="ciorbe">Ciorbe · Soups</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="aperitive">Aperitive · Starters</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="porc">Porc · Pork</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="felul">Felul doi · Mains</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="peste">Peşte · Fish</button>
+      <button class="tab" role="tab" aria-selected="false" data-p="salate">Salate · Sides</button>
+    </div>
+
+    <div class="panel on" id="ciorbe" role="tabpanel">
+      <div class="dish"><h3>Ciorbă de burtă</h3><span class="tag">House favourite</span><p class="en">Tripe soup, served with smântână and hot peppers.</p></div>
+      <div class="dish"><h3>Ciorbă de văcuță</h3><span></span><p class="en">Beef and vegetable soup with smântână and hot peppers.</p></div>
+      <div class="dish"><h3>Ciorbă de fasole cu afumătură</h3><span></span><p class="en">Bean soup with smoked pork, served with red onion.</p></div>
+    </div>
+
+    <div class="panel" id="aperitive" role="tabpanel">
+      <div class="dish"><h3>Aperitiv pentru 2 persoane</h3><span class="tag">For two</span><p class="en">Smoked pork loin, summer salami, Sibiu salami, smoked cașcaval, telemea, aubergine salad, smoked bacon, boiled egg, radish, olives, spring onion and tomatoes.</p></div>
+      <div class="dish"><h3>Salată de icre</h3><span></span><p class="en">Whipped fish roe salad.</p></div>
+      <div class="dish"><h3>Bulz țărănesc</h3><span></span><p class="en">Mămăligă baked with burduf cheese, cașcaval and kaizer, topped with an egg and smântână.</p></div>
+    </div>
+
+    <div class="panel" id="porc" role="tabpanel">
+      <div class="dish"><h3>Sarmale în foi de varză</h3><span class="tag">House favourite</span><p class="en">Cabbage rolls with mămăliguță and smântână.</p></div>
+      <div class="dish"><h3>Ciolan afumat cu iahnie de fasole</h3><span></span><p class="en">Smoked pork knuckle with slow-cooked beans and pickles.</p></div>
+      <div class="dish"><h3>Ceafă la grătar</h3><span></span><p class="en">Grilled pork neck with pan-fried potatoes and salad.</p></div>
+      <div class="dish"><h3>Pomana porcului</h3><span></span><p class="en">Fried pork with burduf cheese, mămăligă, a fried egg and pickles.</p></div>
+      <div class="dish"><h3>Șnițel cu cartofi prăjiți</h3><span></span><p class="en">Pork schnitzel with chips and cabbage salad.</p></div>
+      <div class="dish"><h3>Coaste de porc</h3><span></span><p class="en">Pork ribs in barbecue sauce with pan-fried potatoes and fresh salad.</p></div>
+    </div>
+
+    <div class="panel" id="felul" role="tabpanel">
+      <div class="dish"><h3>Sarmale</h3><span></span><p class="en">Cabbage and vine leaf rolls with smântână, mămăligă, smoked meat and hot peppers.</p></div>
+      <div class="dish"><h3>Ciulama de pui cu ciuperci</h3><span></span><p class="en">Chicken and mushrooms in a creamy sauce, served with mămăligă.</p></div>
+      <div class="dish"><h3>Platou pentru 4 persoane</h3><span class="tag">For the table</span><p class="en">A big grill platter of the house meats for four people to share.</p></div>
+    </div>
+
+    <div class="panel" id="peste" role="tabpanel">
+      <div class="dish"><h3>Păstrăv la grătar</h3><span></span><p class="en">Whole grilled trout.</p></div>
+      <div class="dish"><h3>Peștele zilei</h3><span></span><p class="en">Fish of the day. Ask your server what came in.</p></div>
+    </div>
+
+    <div class="panel" id="salate" role="tabpanel">
+      <div class="dish"><h3>Platou de salate</h3><span class="tag">Vegetarian · for two</span><p class="en">Fish roe salad, roasted aubergine, zacuscă, hummus, red onion, cucumber and peppers.</p></div>
+      <div class="dish"><h3>Salată de vară</h3><span></span><p class="en">Tomato, cucumber and onion.</p></div>
+      <div class="dish"><h3>Salată verde</h3><span></span><p class="en">Green salad.</p></div>
+      <div class="dish"><h3>Murături</h3><span></span><p class="en">Mixed Romanian pickles.</p></div>
+    </div>
+
+    <p class="menu-note">Tell us about any allergies when you book and we'll talk you through each dish.</p>
+  </div>
+</section>
+
+<section class="party" id="celebrations">
+  <img src="img/cake.webp" alt="Celebration cakes with sparklers" loading="lazy">
+  <div class="txt">
+    <h2>Christenings, birthdays and big family dinners.</h2>
+    <p>Our room has hosted weddings, christenings and name-day parties. We look after the food, the cake and the details so you can enjoy the day.</p>
+    <ul>
+      <li>Christenings and baby showers</li>
+      <li>Birthdays and name days</li>
+      <li>Wedding celebrations</li>
+    </ul>
+    <a class="btn red" href="tel:07736816618">Ring to plan your party</a>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <h2>What guests say</h2>
+    <p class="sub">4.4 stars from 585 reviews on Google.</p>
+    <div class="rv-grid">
+      <figure class="rv big">
+        <blockquote>"Excellent food, excellent service by the host, free parking, good atmosphere, everything with decent prices. Even the head chef came out of the kitchen to salute us and have a word about his papanași."</blockquote>
+        <figcaption><b>George Nedu</b> · Google review</figcaption>
+      </figure>
+      <figure class="rv">
+        <blockquote>"We hosted our baby christening there and it was a great experience. Lovely communication with the manager, the venue and the food were amazing."</blockquote>
+        <figcaption><b>Adriana Gorocila</b> · Google review</figcaption>
+      </figure>
+      <figure class="rv">
+        <blockquote>"Thank you to all the staff, the chef, and the owner of the restaurant! Everything was perfect: the food was delicious, the service was amazing."</blockquote>
+        <figcaption><b>Valentina Militaru</b> · Google review</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Find us</h2>
+      <p class="addr">Bridge House Hotel, Reigate Hill<br>Reigate RH2 9RP</p>
+      <p class="small">At the top of Reigate Hill on the A217, by the footbridge. Free parking on site.</p>
+      <table class="hours">
+        <tr><td>Wednesday</td><td>12pm – 12am</td></tr>
+        <tr><td>Thursday</td><td>12pm – 12am</td></tr>
+        <tr><td>Friday</td><td>12pm – 1am</td></tr>
+        <tr><td>Saturday</td><td>12pm – 1am</td></tr>
+        <tr><td>Sunday</td><td>12pm – 12am</td></tr>
+        <tr class="shut"><td>Monday &amp; Tuesday</td><td>Closed</td></tr>
+      </table>
+      <div class="btns">
+        <a class="btn red" href="tel:07736816618">Call 07736 816618</a>
+        <a class="btn" style="border:1px solid var(--ink)" href="https://www.google.com/maps/dir/?api=1&destination=Crama+Romaneasca+Reigate+RH2+9RP">Get directions</a>
+      </div>
+    </div>
+    <iframe class="map" title="Map to Crama Românească" loading="lazy" src="https://www.google.com/maps?q=Crama+Romaneasca,+Reigate+Hill,+Reigate+RH2+9RP&output=embed"></iframe>
+  </div>
+</section>
+
+<div class="stergar"></div>
+<footer>
+  <div class="wrap">
+    <span>Crama Românească · Bridge House Hotel, Reigate Hill, RH2 9RP · 07736 816618</span>
+    <span>Website by SitePilots</span>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a href="#meniu">Menu</a>
+  <a class="call" href="tel:07736816618">Call</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Crama+Romaneasca+Reigate+RH2+9RP">Directions</a>
+</nav>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected','false')});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+    t.setAttribute('aria-selected','true');
+    document.getElementById(t.dataset.p).classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
