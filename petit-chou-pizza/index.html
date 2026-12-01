@@ -25,7 +25,7 @@
   --rule:#1d352224;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--sage);color:var(--text);font:17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -84,14 +84,16 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1;letter-spaci
 .menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
 .menu-head h2{font-size:clamp(44px,6.4vw,78px);font-weight:800}
 .menu-head p{color:var(--muted);max-width:40ch}
-.tabs{position:sticky;top:70px;z-index:30;background:var(--sage);padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:10px}
-.tabs .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.tabs .wrap::-webkit-scrollbar{display:none}
-.tabs a{flex:0 0 auto;text-decoration:none;font-weight:600;font-size:15px;color:var(--forest);padding:10px 16px;border-radius:999px;background:var(--sage-light);min-height:44px;display:flex;align-items:center}
-.tabs a:hover{background:var(--forest);color:#fff}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;font:600 15px Figtree,sans-serif;color:var(--forest);padding:0 18px;min-height:46px;border-radius:999px;background:var(--sage-light);border:0;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--forest);color:#fff}
+.cat{display:none;animation:fade .25s ease}
+.cat.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cat{animation:none}}
 .sheet{background:var(--paper);border-radius:28px;padding:clamp(22px,4vw,56px)}
-.cat{padding:30px 0;border-top:2px solid var(--forest)}
-.cat:first-child{border-top:0;padding-top:0}
+.sheet .cat-h{margin-bottom:10px}
 .cat-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px;flex-wrap:wrap}
 .cat-h h3{font-size:clamp(28px,3.4vw,40px);font-weight:800}
 .cat-h span{color:var(--muted);font-size:15px}
@@ -103,7 +105,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1;letter-spaci
 .it small{grid-column:1/-1;color:var(--muted);font-size:15px;line-height:1.45;margin-top:3px}
 .tag{display:inline-block;font-family:Figtree;font-size:12px;font-weight:700;background:var(--forest);color:#fff;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:3px;letter-spacing:0}
 @media(max-width:820px){.items{grid-template-columns:1fr}}
-.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;padding-top:26px;border-top:2px solid var(--forest)}
 .extras div{background:var(--sage-light);border-radius:16px;padding:18px 20px;font-size:15px;color:var(--muted)}
 .extras b{display:block;font-family:"Bricolage Grotesque";font-size:19px;color:var(--forest);margin-bottom:2px}
 @media(max-width:820px){.extras{grid-template-columns:1fr}}
@@ -190,12 +192,14 @@ footer img{height:50px;width:auto}
     <h2>The menu</h2>
     <p>Gluten-free bases and vegan cheese available. Ask for extra toppings when you order.</p>
   </div>
-  <div class="tabs"><div class="wrap">
-    <a href="#veg">Vegetarian</a><a href="#meat">Meaty</a><a href="#garlic">Garlic breads</a><a href="#dips">Dips</a><a href="#dessert">Dessert</a><a href="#drinks">Drinks</a>
-  </div></div>
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-c="veg">Vegetarian</button><button role="tab" aria-selected="false" data-c="meat">Meaty</button><button role="tab" aria-selected="false" data-c="garlic">Garlic breads</button><button role="tab" aria-selected="false" data-c="dips">Dips</button><button role="tab" aria-selected="false" data-c="dessert">Dessert</button><button role="tab" aria-selected="false" data-c="drinks">Drinks</button>
+    </div>
+  </div>
   <div class="wrap">
     <div class="sheet">
-      <div class="cat" id="veg">
+      <div class="cat on" id="veg">
         <div class="cat-h"><h3>Vegetarian pizzas</h3></div>
         <div class="items">
           <div class="it"><b>Marinara</b><span class="dots"></span><span class="p">£8.80</span><small>Tomato sauce, garlic, oregano. No cheese.</small></div>
@@ -309,5 +313,11 @@ footer img{height:50px;width:auto}
   <a class="c" href="tel:+441737949166">Call</a>
   <a class="d" href="https://www.google.com/maps/search/?api=1&query=Petit+Chou+Pizza+16+Walton+St+Tadworth">Directions</a>
 </nav>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.cat').forEach(c=>c.classList.toggle('on',c.id===b.dataset.c));
+}));
+</script>
 </body>
 </html>
