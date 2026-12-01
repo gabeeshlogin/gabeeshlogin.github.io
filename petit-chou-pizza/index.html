@@ -34,7 +34,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-sp
 .top{position:sticky;top:0;z-index:20;background:var(--green);color:var(--cream)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:19px}
-.brand img{width:40px;height:40px;border-radius:50%;background:var(--cream)}
+.brand img{width:44px;height:44px;object-fit:contain}
 .top nav{display:flex;gap:22px;font-size:15px;font-weight:500}
 .top nav a{text-decoration:none;opacity:.85}
 .top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
@@ -55,9 +55,9 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-sp
 .stars{margin-top:26px;font-size:15px;color:#d8d1bd}
 .stars b{color:var(--mustard);letter-spacing:2px;margin-right:6px}
 .hero-logo{position:relative;justify-self:center}
-.hero-logo img{width:min(430px,78vw);aspect-ratio:1;border-radius:50%;box-shadow:0 30px 60px #00000055}
+.hero-logo img{width:min(480px,84vw);height:auto;filter:drop-shadow(0 20px 30px #0000004d)}
 .hero-logo .tag{position:absolute;top:4%;right:-6%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;transform:rotate(5deg)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:36px 0 48px;gap:34px}.hero-logo{order:-1}.hero-logo img{width:min(300px,70vw)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:36px 0 48px;gap:34px}.hero-logo{order:-1}.hero-logo img{width:min(340px,82vw)}}
 
 /* info strip */
 .strip{background:var(--blue);color:#fff}
@@ -139,7 +139,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <p class="stars"><b>★★★★★</b>5.0 from 19 Google reviews</p>
     </div>
     <div class="hero-logo">
-      <img src="img/logo.png" alt="Petit Chou Pizza logo">
+      <img src="img/logo-hd.webp" alt="Petit Chou Pizza logo">
       <span class="tag">Open until 10pm</span>
     </div>
   </div>
