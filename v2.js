@@ -30,7 +30,7 @@
       return new Promise(function (res) {
         var t0 = performance.now();
         (function step(now) {
-          var t = Math.min(1, (now - t0) / dur);
+          var t = Math.min(1, Math.max(0, (now - t0) / dur));
           fn(t);
           if (t < 1) requestAnimationFrame(step); else res();
         })(t0);
@@ -53,33 +53,31 @@
               u*u*u*p0.y + 3*u*u*e*c1.y + 3*u*e*e*c2.y + e*e*e*to.y);
       });
     }
-    // idle fidget: a lopsided loop made of chained cubic Bezier segments
-    function bez(p0, c1, c2, p3, dur, easing) {
+    // idle fidget: one slow, lopsided loop made of two smoothly joined cubic Bezier curves
+    function bez(p0, c1, c2, p3, dur) {
       return frames(dur, function (t) {
-        var e = easing ? ease(t) : t, u = 1 - e;
+        var e = ease(t), u = 1 - e;
         place(u*u*u*p0.x + 3*u*u*e*c1.x + 3*u*e*e*c2.x + e*e*e*p3.x,
               u*u*u*p0.y + 3*u*u*e*c1.y + 3*u*e*e*c2.y + e*e*e*p3.y);
       });
     }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     async function fidget(total) {
-      var start = { x: pos.x, y: pos.y };
-      var dir = Math.random() < .5 ? -1 : 1, ang = rnd(0, 6.28);
-      var segs = 3 + Math.floor(Math.random() * 2), left = total;
-      for (var s = 0; s < segs; s++) {
-        ang += dir * rnd(1.1, 2.2);                       // uneven step round the loop
-        var r = rnd(8, 26);                               // wobbly radius
-        var last = s === segs - 1;
-        var to = last ? { x: start.x + rnd(-14, 14), y: start.y + rnd(-10, 10) }
-                      : { x: start.x + Math.cos(ang) * r * 1.3, y: start.y + Math.sin(ang) * r * 0.8 };
-        var p0 = { x: pos.x, y: pos.y };
-        var c1 = { x: p0.x + rnd(-22, 22), y: p0.y + rnd(-16, 16) };
-        var c2 = { x: to.x + rnd(-22, 22), y: to.y + rnd(-16, 16) };
-        var d = last ? left : left * rnd(.2, .35);
-        left -= d;
-        await bez(p0, c1, c2, to, Math.max(120, d), Math.random() < .6);
-        if (!last && Math.random() < .4) { var pause = rnd(40, 160); left -= pause; await wait(pause); }
-      }
+      var p0 = { x: pos.x, y: pos.y };
+      var side = Math.random() < .5 ? -1 : 1;
+      // far point of the loop: off to one side, a bit lower or higher
+      var p1 = { x: p0.x + side * rnd(16, 30), y: p0.y + rnd(-14, 10) };
+      // end a little away from the start, never exactly back
+      var p2 = { x: p0.x + side * rnd(2, 8), y: p0.y + rnd(4, 12) };
+      // tangent at p1 (shared, so the join is smooth)
+      var tx = rnd(-4, 4), ty = side * rnd(10, 16);
+      var c1 = { x: p0.x + side * rnd(4, 10), y: p0.y - rnd(10, 18) };
+      var c2 = { x: p1.x - tx, y: p1.y - ty };
+      var c3 = { x: p1.x + tx, y: p1.y + ty };
+      var c4 = { x: p2.x + side * rnd(6, 12), y: p2.y + rnd(4, 10) };
+      var split = rnd(.45, .58);
+      await bez(p0, c1, c2, p1, total * split);
+      await bez(p1, c3, c4, p2, total * (1 - split));
     }
 
     // pins across the UK map
