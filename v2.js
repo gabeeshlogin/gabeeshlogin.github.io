@@ -34,6 +34,24 @@
       cur.style.transform = 'translate(' + (hr.width * 0.92) + 'px,' + (hr.height * 0.88) + 'px)';
     }
 
+
+    // pins across the UK map
+    var pinBox = hv.querySelector('.hv3-pins');
+    var cities = JSON.parse(hv.dataset.pins || '[]').filter(function (c) { return ['Belfast','Swansea','Plymouth','Cardiff'].indexOf(c[0]) < 0; });
+    var things = ['Table booked','Order placed','Appointment booked','Quote requested','Visit booked'];
+    function pin() {
+      if (!visible || document.hidden) return;
+      var c = cities[Math.floor(Math.random() * cities.length)];
+      var el = document.createElement('div');
+      el.className = 'hv3-pin';
+      el.style.left = (c[1] / 400 * 100) + '%';
+      el.style.top = (c[2] / 601 * 100) + '%';
+      el.innerHTML = '<span><i>✓</i>' + things[Math.floor(Math.random() * things.length)] + ' <em>' + c[0] + '</em></span><b></b>';
+      pinBox.appendChild(el);
+      setTimeout(function () { el.remove(); }, 2300);
+    }
+    if (!reduce && pinBox) setInterval(pin, 520);
+
     async function loop() {
       show(0); park();
       if (reduce) { toast.classList.add('show'); return; }
@@ -42,19 +60,19 @@
         if (!visible || document.hidden) { await wait(500); continue; }
         var btn = mocks[i].querySelector('[data-target]');
         moveTo(btn);
-        await wait(1200);
+        await wait(780);
         cur.classList.remove('click'); void cur.offsetWidth; cur.classList.add('click');
         btn.classList.add('press');
         await wait(140);
         btn.classList.remove('press');
         toast.classList.add('show');
-        await wait(2200);
+        await wait(1400);
         toast.classList.remove('show');
         park();
-        await wait(350);
+        await wait(200);
         i = (i + 1) % mocks.length;
         show(i);
-        await wait(700);
+        await wait(380);
       }
     }
     loop();
