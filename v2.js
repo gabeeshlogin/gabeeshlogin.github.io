@@ -53,14 +53,33 @@
               u*u*u*p0.y + 3*u*u*e*c1.y + 3*u*e*e*c2.y + e*e*e*to.y);
       });
     }
-    // idle fidget: lazy loop around where the cursor is
-    function fidget(dur) {
-      var cx = pos.x, cy = pos.y, r = 10 + Math.random() * 10, dir = Math.random() < .5 ? -1 : 1, a0 = Math.random() * 6.28;
-      var ox = cx - Math.cos(a0) * r, oy = cy - Math.sin(a0) * r;
+    // idle fidget: a lopsided loop made of chained cubic Bezier segments
+    function bez(p0, c1, c2, p3, dur, easing) {
       return frames(dur, function (t) {
-        var a = a0 + dir * t * Math.PI * 2 * 1.1, rr = r * (1 - 0.35 * t);
-        place(ox + Math.cos(a) * rr + Math.sin(t * 9) * 1.5, oy + Math.sin(a) * rr * 0.8);
+        var e = easing ? ease(t) : t, u = 1 - e;
+        place(u*u*u*p0.x + 3*u*u*e*c1.x + 3*u*e*e*c2.x + e*e*e*p3.x,
+              u*u*u*p0.y + 3*u*u*e*c1.y + 3*u*e*e*c2.y + e*e*e*p3.y);
       });
+    }
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    async function fidget(total) {
+      var start = { x: pos.x, y: pos.y };
+      var dir = Math.random() < .5 ? -1 : 1, ang = rnd(0, 6.28);
+      var segs = 3 + Math.floor(Math.random() * 2), left = total;
+      for (var s = 0; s < segs; s++) {
+        ang += dir * rnd(1.1, 2.2);                       // uneven step round the loop
+        var r = rnd(8, 26);                               // wobbly radius
+        var last = s === segs - 1;
+        var to = last ? { x: start.x + rnd(-14, 14), y: start.y + rnd(-10, 10) }
+                      : { x: start.x + Math.cos(ang) * r * 1.3, y: start.y + Math.sin(ang) * r * 0.8 };
+        var p0 = { x: pos.x, y: pos.y };
+        var c1 = { x: p0.x + rnd(-22, 22), y: p0.y + rnd(-16, 16) };
+        var c2 = { x: to.x + rnd(-22, 22), y: to.y + rnd(-16, 16) };
+        var d = last ? left : left * rnd(.2, .35);
+        left -= d;
+        await bez(p0, c1, c2, to, Math.max(120, d), Math.random() < .6);
+        if (!last && Math.random() < .4) { var pause = rnd(40, 160); left -= pause; await wait(pause); }
+      }
     }
 
     // pins across the UK map
