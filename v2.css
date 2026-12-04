@@ -199,3 +199,22 @@
   .hv3 .hv3-browser { width: 60%; top: 47%; }
   .hv3-map { right: -2%; }
 }
+
+/* extra example sites */
+.m-kai { background: #121212; color: #f2f2f2; } .m-kai .m-nav b { letter-spacing: .18em; } .m-kai .m-btn { background: #e23b3b; color: #fff; }
+.m-pole { flex: 1; margin: 18px 28px 18px 0; border-radius: 30px; background: repeating-linear-gradient(-35deg, #e23b3b 0 16px, #fff 16px 32px, #2b5bd8 32px 48px, #fff 48px 64px); max-width: 64px; margin-left: auto; }
+.m-baan { background: #f7e8c8; color: #3a1f12; } .m-baan h4 { font-family: Georgia, serif; font-weight: 400; } .m-baan .m-btn { background: #b8321f; color: #fff; }
+.m-bowl { flex: 1; display: grid; place-items: center; } .m-bowl i { width: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #f3c24a 0 22%, #5b8c3a 23% 30%, #e86b2c 31% 44%, #fff8ea 45% 63%, #b8321f 64% 68%, transparent 69%); box-shadow: 0 18px 30px -12px rgb(58 31 18 / .45); }
+.m-physio { background: #eef6f6; color: #0f3b3e; } .m-physio .m-btn { background: #0f7c82; color: #fff; }
+.m-cards { flex: 1; display: grid; gap: 8px; align-content: center; padding: 16px 18px 16px 0; } .m-cards i { height: 28px; border-radius: 8px; background: #fff; box-shadow: 0 4px 12px -6px rgb(15 59 62 / .3); } .m-cards i:first-child { background: #0f7c82; opacity: .85; }
+.m-scruff { background: #fff4d6; color: #4a2d12; } .m-scruff .m-btn { background: #ff8a3d; color: #fff; }
+.m-paws { flex: 1; display: grid; place-items: center; font-size: 64px; transform: rotate(-12deg); }
+.m-sora { background: #0e1726; color: #f4efe6; } .m-sora .m-nav b { letter-spacing: .3em; } .m-sora h4 { font-family: Georgia, serif; font-weight: 400; } .m-sora .m-btn { background: #f4efe6; color: #0e1726; }
+.m-sun { flex: 1; margin: auto 24px auto 0; max-width: 120px; aspect-ratio: 1; border-radius: 50%; background: #d9483b; margin-left: auto; }
+.m-forge { background: #f1f1ec; color: #111; } .m-forge .m-nav b { letter-spacing: .12em; } .m-forge h4 { font-weight: 800; text-transform: uppercase; } .m-forge .m-btn { background: #c6f432; color: #111; }
+.m-bar { flex: 1; display: grid; place-items: center; } .m-bar i { width: 70%; height: 12px; background: #111; border-radius: 6px; position: relative; box-shadow: -40px 0 0 -2px #111, 40px 0 0 -2px #111; } .m-bar i::before, .m-bar i::after { content: ""; position: absolute; top: -18px; width: 14px; height: 48px; background: #111; border-radius: 4px; left: 8%; } .m-bar i::after { left: auto; right: 8%; }
+/* calmer single-pop pin */
+.hv3-pin { animation: pinLife 2.4s ease both; }
+@keyframes pinLife { 0% { opacity: 0; translate: 0 6px } 10%,78% { opacity: 1; translate: 0 0 } 100% { opacity: 0; translate: 0 -4px } }
+.hv3-pin b { animation: none; }
+.m-bar { overflow: hidden; } .m-bar i { width: 46%; }

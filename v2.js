@@ -39,18 +39,31 @@
     var pinBox = hv.querySelector('.hv3-pins');
     var cities = JSON.parse(hv.dataset.pins || '[]').filter(function (c) { return ['Belfast','Swansea','Plymouth','Cardiff'].indexOf(c[0]) < 0; });
     var things = ['Table booked','Order placed','Appointment booked','Quote requested','Visit booked'];
+    var active = {};
+    function blocked(x, y) {
+      var rs = [hv.querySelector('.hv3-browser'), toast].map(function (e) { return e.getBoundingClientRect(); });
+      return rs.some(function (r) { return x > r.left - 90 && x < r.right + 90 && y > r.top - 30 && y < r.bottom + 10; });
+    }
     function pin() {
       if (!visible || document.hidden) return;
-      var c = cities[Math.floor(Math.random() * cities.length)];
+      var mr = pinBox.getBoundingClientRect();
+      var ok = cities.filter(function (c) {
+        var cx = c[1] / 400 * mr.width, cy = c[2] / 601 * mr.height;
+        for (var k in active) { if (Math.abs(active[k][0] - cx) < 150 && Math.abs(active[k][1] - cy) < 46) return false; }
+        return !active[c[0]] && !blocked(mr.left + c[1] / 400 * mr.width, mr.top + c[2] / 601 * mr.height);
+      });
+      if (!ok.length || Object.keys(active).length >= 4) return;
+      var c = ok[Math.floor(Math.random() * ok.length)];
+      active[c[0]] = [c[1] / 400 * mr.width, c[2] / 601 * mr.height];
       var el = document.createElement('div');
       el.className = 'hv3-pin';
       el.style.left = (c[1] / 400 * 100) + '%';
       el.style.top = (c[2] / 601 * 100) + '%';
       el.innerHTML = '<span><i>✓</i>' + things[Math.floor(Math.random() * things.length)] + ' <em>' + c[0] + '</em></span><b></b>';
       pinBox.appendChild(el);
-      setTimeout(function () { el.remove(); }, 2300);
+      setTimeout(function () { el.remove(); delete active[c[0]]; }, 2450);
     }
-    if (!reduce && pinBox) setInterval(pin, 520);
+    if (!reduce && pinBox) setInterval(pin, 700);
 
     async function loop() {
       show(0); park();
