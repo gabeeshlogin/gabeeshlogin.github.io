@@ -23,17 +23,45 @@
       tb.textContent = t[0]; ts.textContent = t[1];
     }
 
-    function moveTo(el) {
+    var pos = { x: 0, y: 0 };
+    function place(x, y) { pos.x = x; pos.y = y; cur.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function frames(dur, fn) {
+      return new Promise(function (res) {
+        var t0 = performance.now();
+        (function step(now) {
+          var t = Math.min(1, (now - t0) / dur);
+          fn(t);
+          if (t < 1) requestAnimationFrame(step); else res();
+        })(t0);
+      });
+    }
+    function target(el) {
       var hr = hv.getBoundingClientRect(), r = el.getBoundingClientRect();
-      var x = r.left - hr.left + r.width * 0.6, y = r.top - hr.top + r.height * 0.55;
-      cur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      return { x: r.left - hr.left + r.width * (0.45 + Math.random() * 0.25), y: r.top - hr.top + r.height * (0.45 + Math.random() * 0.2) };
     }
-
-    function park() {
-      var hr = hv.getBoundingClientRect();
-      cur.style.transform = 'translate(' + (hr.width * 0.92) + 'px,' + (hr.height * 0.88) + 'px)';
+    // curved, slightly overshooting human-ish move
+    function glide(to, dur) {
+      var p0 = { x: pos.x, y: pos.y }, dx = to.x - p0.x, dy = to.y - p0.y;
+      var len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+      var bend = (Math.random() < .5 ? -1 : 1) * len * (0.18 + Math.random() * 0.22);
+      var c1 = { x: p0.x + dx * .3 + nx * bend, y: p0.y + dy * .3 + ny * bend };
+      var c2 = { x: p0.x + dx * .85 + nx * bend * .3 + dx * .06, y: p0.y + dy * .85 + ny * bend * .3 + dy * .06 };
+      return frames(dur, function (t) {
+        var e = ease(t), u = 1 - e;
+        place(u*u*u*p0.x + 3*u*u*e*c1.x + 3*u*e*e*c2.x + e*e*e*to.x,
+              u*u*u*p0.y + 3*u*u*e*c1.y + 3*u*e*e*c2.y + e*e*e*to.y);
+      });
     }
-
+    // idle fidget: lazy loop around where the cursor is
+    function fidget(dur) {
+      var cx = pos.x, cy = pos.y, r = 10 + Math.random() * 10, dir = Math.random() < .5 ? -1 : 1, a0 = Math.random() * 6.28;
+      var ox = cx - Math.cos(a0) * r, oy = cy - Math.sin(a0) * r;
+      return frames(dur, function (t) {
+        var a = a0 + dir * t * Math.PI * 2 * 1.1, rr = r * (1 - 0.35 * t);
+        place(ox + Math.cos(a) * rr + Math.sin(t * 9) * 1.5, oy + Math.sin(a) * rr * 0.8);
+      });
+    }
 
     // pins across the UK map
     var pinBox = hv.querySelector('.hv3-pins');
@@ -66,26 +94,26 @@
     if (!reduce && pinBox) setInterval(pin, 700);
 
     async function loop() {
-      show(0); park();
+      show(0);
+      var hr0 = hv.getBoundingClientRect();
+      place(hr0.width * 0.55, hr0.height * 0.95);
       if (reduce) { toast.classList.add('show'); return; }
-      await wait(900);
+      await wait(600);
       while (true) {
         if (!visible || document.hidden) { await wait(500); continue; }
         var btn = mocks[i].querySelector('[data-target]');
-        moveTo(btn);
-        await wait(780);
+        await glide(target(btn), 650 + Math.random() * 250);
+        await wait(90);
         cur.classList.remove('click'); void cur.offsetWidth; cur.classList.add('click');
         btn.classList.add('press');
         await wait(140);
         btn.classList.remove('press');
         toast.classList.add('show');
-        await wait(1400);
+        await fidget(1300);
         toast.classList.remove('show');
-        park();
-        await wait(200);
         i = (i + 1) % mocks.length;
         show(i);
-        await wait(380);
+        await wait(300);
       }
     }
     loop();
