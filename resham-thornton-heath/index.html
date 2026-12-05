@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Resham · Indian Restaurant &amp; Lounge, Thornton Heath</title>
+<meta name="description" content="Resham Indian Restaurant & Lounge on London Road, Thornton Heath. Street food, sizzlers and curries. Open daily 3pm to 11pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c1430;--navy2:#121c3f;--ink:#f3ecdc;--muted:#b9b3a4;--gold:#d6ad55;--gold2:#f0cf7c;--maroon:#5a1426;--pink:#e04bb0;--line:rgba(214,173,85,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font:400 17px/1.6 Lato,system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:2px;font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;min-height:48px}
+.btn-gold{background:var(--gold);color:#1a1405}
+.btn-gold:hover{background:var(--gold2)}
+.btn-line{border:1px solid var(--gold);color:var(--gold2)}
+.btn-line:hover{background:rgba(214,173,85,.1)}
+
+/* header */
+header{position:absolute;inset:0 0 auto;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{text-decoration:none;line-height:1}
+.brand b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold2);font-weight:700;letter-spacing:.01em}
+.brand span{display:block;font-size:10.5px;letter-spacing:.32em;color:var(--muted);margin-top:4px}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:14px;letter-spacing:.08em}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--gold2)}
+.nav .btn{padding:11px 18px;min-height:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(92vh,820px);display:flex;align-items:flex-end;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,32,.92) 0%,rgba(8,12,32,.55) 45%,rgba(8,12,32,.1) 80%),linear-gradient(0deg,rgba(12,20,48,1) 0%,rgba(12,20,48,0) 35%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 84px}
+.hero h1{font-size:clamp(46px,7.4vw,92px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{max-width:46ch;color:#ddd6c6;font-size:clamp(16px,1.6vw,19px);margin:18px 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* facts */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy2)}
+.facts .wrap{display:grid;grid-template-columns:1.1fr 1.4fr 1fr;gap:0}
+.facts div{padding:22px 24px;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts small{display:block;color:var(--gold);font-size:12px;letter-spacing:.18em;margin-bottom:4px}
+.facts a{text-decoration:none}
+
+/* intro */
+.intro{padding:110px 0 90px}
+.intro .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:center}
+.intro h2{font-size:clamp(34px,4.4vw,54px);margin-bottom:22px}
+.intro p{color:var(--muted);margin:0 0 16px;max-width:52ch}
+.intro figure{margin:0;position:relative}
+.intro figure img{border:1px solid var(--line)}
+.intro figure::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--line);z-index:-1}
+
+/* menu */
+.menu{padding:90px 0 100px;background:linear-gradient(180deg,var(--navy) 0%,#0a1128 100%)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:26px;flex-wrap:wrap}
+.menu-head h2{font-size:clamp(38px,5vw,62px)}
+.menu-head p{color:var(--muted);margin:0;max-width:38ch}
+.tabs{position:sticky;top:0;z-index:4;background:rgba(10,17,40,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-bottom:34px}
+.tabs .row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs .row::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;padding:16px 16px 14px;font-size:14px;letter-spacing:.08em;white-space:nowrap;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--gold2);border-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.panel{display:none}
+.panel.on{display:block}
+.panel h3{font-size:30px;color:var(--gold2);margin:0 0 6px}
+.panel .note{color:var(--muted);font-size:14px;margin:0 0 22px}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.dish{padding:16px 0;border-bottom:1px solid rgba(214,173,85,.15)}
+.dish header{position:static;display:flex;justify-content:space-between;gap:16px;font-weight:700}
+.dish header span:last-child{color:var(--gold2);font-variant-numeric:tabular-nums}
+.dish p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.menu-foot{margin-top:34px;color:var(--muted);font-size:14px}
+
+/* lounge */
+.lounge{padding:100px 0;position:relative}
+.lounge .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.lounge .tall{grid-row:span 2}
+.lounge img{width:100%;height:100%;object-fit:cover;border:1px solid var(--line)}
+.lounge .txt{background:var(--maroon);padding:40px;display:flex;flex-direction:column;justify-content:center}
+.lounge .txt h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:14px}
+.lounge .txt p{color:#e8d9cf;margin:0 0 22px}
+
+/* reviews */
+.reviews{padding:90px 0;border-top:1px solid var(--line)}
+.reviews h2{font-size:clamp(34px,4vw,50px);margin-bottom:8px}
+.reviews .score{color:var(--gold2);margin:0 0 40px}
+.quotes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+blockquote{margin:0;padding-top:20px;border-top:2px solid var(--gold)}
+blockquote p{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.3;margin:0 0 16px}
+blockquote:first-child p{font-size:28px}
+blockquote cite{font-style:normal;color:var(--muted);font-size:14px}
+
+/* visit */
+.visit{padding:90px 0 120px;background:var(--navy2)}
+.visit .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+.visit h2{font-size:clamp(36px,4.4vw,54px);margin-bottom:24px}
+.visit dl{margin:0 0 28px;display:grid;grid-template-columns:auto 1fr;gap:10px 22px}
+.visit dt{color:var(--gold);font-size:12px;letter-spacing:.18em;padding-top:4px}
+.visit dd{margin:0}
+.visit iframe{width:100%;height:100%;min-height:360px;border:1px solid var(--line);filter:grayscale(.3) contrast(1.05)}
+footer{padding:28px 0 100px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+/* mobile bar */
+.mbar{display:none}
+@media (max-width:860px){
+  .nav ul{display:none}
+  .hero{min-height:88vh}
+  .facts .wrap{grid-template-columns:1fr}
+  .facts div{border-left:0;padding:14px 0;border-top:1px solid var(--line)}
+  .facts div:first-child{border-top:0}
+  .intro .wrap,.visit .wrap{grid-template-columns:1fr;gap:40px}
+  .intro{padding:70px 0}
+  .dishes{grid-template-columns:1fr}
+  .lounge .grid{grid-template-columns:1fr}
+  .lounge .tall{grid-row:auto}
+  .quotes{grid-template-columns:1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:#080d22;border-top:1px solid var(--line)}
+  .mbar a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.06em}
+  .mbar a:first-child{background:var(--gold);color:#1a1405}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero img{animation:slowzoom 18s ease-out both}
+  @keyframes slowzoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><b>Resham</b><span>RESTAURANT &amp; LOUNGE</span></a>
+    <ul>
+      <li><a href="#menu">MENU</a></li>
+      <li><a href="#lounge">LOUNGE</a></li>
+      <li><a href="#visit">VISIT</a></li>
+    </ul>
+    <a class="btn btn-gold" href="tel:07792291239">Book a table</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img src="img/room.webp" alt="Resham's dining room with its glowing pink jaali wall and set tables" fetchpriority="high">
+  <div class="wrap">
+    <h1>Indian food that feels like <em>a night out.</em></h1>
+    <p>Street food, sizzlers and slow-cooked curries on London Road, Thornton Heath. Open every day from 3pm.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="tel:07792291239">Call to book · 07792 291239</a>
+      <a class="btn btn-line" href="#menu">See the menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Opening hours and contact">
+  <div class="wrap">
+    <div><small>OPEN</small>Every day, 3pm to 11pm</div>
+    <div><small>FIND US</small><a href="https://maps.google.com/?q=Resham+Restaurant+785+London+Rd+Thornton+Heath+CR7+6AW">785–787 London Road, Thornton Heath CR7 6AW</a></div>
+    <div><small>BOOK</small><a href="tel:07792291239">07792 291239</a></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <div>
+      <h2>Pani puri to lamb chops, all under one glowing roof.</h2>
+      <p>Resham is a proper sit-down Indian restaurant and lounge. Start with chaat and street food, move on to tandoori sizzlers brought to the table still hissing, then a curry cooked low and slow in our own gravies.</p>
+      <p>Vegetarian or not, there's a full menu for you, and plenty of it is gluten free on request. Come for dinner, drinks at the bar, or a family celebration.</p>
+      <a class="btn btn-line" href="#menu">Browse the menu</a>
+    </div>
+    <figure><img src="img/booth.webp" alt="Velvet booth seating under Resham's lit pink lattice wall" loading="lazy" width="1100" height="825"></figure>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2>The menu</h2>
+      <p>A taste of what we cook. Ask the team about today's specials and anything off-menu.</p>
+    </div>
+  </div>
+  <div class="tabs"><div class="wrap row" role="tablist" aria-label="Menu sections">
+    <button role="tab" aria-selected="true" data-t="chaat">Chaat &amp; street food</button>
+    <button role="tab" aria-selected="false" data-t="starters">Starters</button>
+    <button role="tab" aria-selected="false" data-t="sizzlers">Sizzlers</button>
+    <button role="tab" aria-selected="false" data-t="lamb">Lamb curries</button>
+    <button role="tab" aria-selected="false" data-t="veg">Vegetarian curries</button>
+    <button role="tab" aria-selected="false" data-t="desserts">Desserts</button>
+  </div></div>
+  <div class="wrap">
+
+    <div class="panel on" id="chaat" role="tabpanel">
+      <h3>Chaat &amp; street food</h3><p class="note">Vegetarian</p>
+      <div class="dishes">
+        <div class="dish"><header><span>Pani Puri (6 pcs)</span><span>£5.99</span></header><p>Six crisp puris filled with spiced potato and black chickpeas, served with flavourful pani.</p></div>
+        <div class="dish"><header><span>Dahi Puri (6 pcs)</span><span>£6.99</span></header><p>Crisp puris with potato and black chickpeas, topped with sweet yoghurt, chutneys and nylon sev.</p></div>
+        <div class="dish"><header><span>Sev Puri (6 pcs)</span><span>£6.99</span></header><p>Crisp puris topped with potato, chickpeas, tamarind and coriander chutneys, finished with nylon sev.</p></div>
+        <div class="dish"><header><span>Aloo Papdi Chaat</span><span>£5.99</span></header><p>Crisp papdi topped with potato, chickpeas, sweet yoghurt, chutneys and nylon sev.</p></div>
+        <div class="dish"><header><span>Samosa Chaat</span><span>£6.99</span></header><p>Vegetable samosa topped with potato, onion, curried chickpeas, sweet yoghurt and tangy chutneys.</p></div>
+        <div class="dish"><header><span>Dal Kachori Chaat</span><span>£6.99</span></header><p>Dal kachori topped with potato, onion, curried chickpeas, coriander and tamarind chutney.</p></div>
+        <div class="dish"><header><span>Makai Chat</span><span>£5.99</span></header><p>Sweetcorn, tomato, onion and cucumber tossed with tangy chutneys and Indian spices.</p></div>
+        <div class="dish"><header><span>Mix Bhel</span><span>£8.99</span></header><p>Crispy puffed rice, sev, fresh onion, tomatoes and crunchy vegetables with tangy chutney.</p></div>
+      </div>
+    </div>
+
+    <div class="panel" id="starters" role="tabpanel">
+      <h3>Starters</h3><p class="note">Chicken and lamb</p>
+      <div class="dishes">
+        <div class="dish"><header><span>Chicken Samosa</span><span>£6.49</span></header><p>Crispy golden pastry parcels filled with seasoned minced chicken, onions and traditional spices.</p></div>
+        <div class="dish"><header><span>Chilli Chicken</span><span>£9.99</span></header><p>Crispy chicken tossed with peppers, onions and green chillies in a spicy Indo-Chinese sauce.</p></div>
+        <div class="dish"><header><span>Chicken Salt &amp; Pepper</span><span>£9.99</span></header><p>Crispy chicken with sautéed onions, peppers, fresh garlic and green chillies.</p></div>
+        <div class="dish"><header><span>Peri Peri Chicken Wings</span><span>£10.99</span></header><p>Wings marinated in a zesty peri peri blend of chillies, herbs and spices, grilled until charred.</p></div>
+        <div class="dish"><header><span>Hot Garlic Chicken Bites</span><span>£9.99</span></header><p>Crispy chicken bites in a fiery hot garlic sauce with fresh chillies and peppers.</p></div>
+        <div class="dish"><header><span>Lamb Pepper Fry</span><span>£11.99</span></header><p>Lamb pan-fried with crushed black pepper, caramelised onions, curry leaves and South Indian spices.</p></div>
+        <div class="dish"><header><span>Lamb Keema Samosa</span><span>£7.99</span></header><p>Folded pastry filled with richly seasoned minced lamb and onions, fried until crisp.</p></div>
+        <div class="dish"><header><span>Lamb Chilli Fry</span><span>£11.99</span></header><p>Tender lamb tossed over high heat with peppers, onions, garlic and green chillies.</p></div>
+      </div>
+    </div>
+
+    <div class="panel" id="sizzlers" role="tabpanel">
+      <h3>Sizzlers</h3><p class="note">Served on a sizzler plate</p>
+      <div class="dishes">
+        <div class="dish"><header><span>Tandoori Lamb Seekh Kebab</span><span>£13.99</span></header><p>Minced lamb with fresh herbs, ginger and garlic, hand-shaped onto skewers and chargrilled in the tandoor.</p></div>
+        <div class="dish"><header><span>Tandoori Lamb Chops</span><span>£12.99</span></header><p>Lamb chops marinated in yoghurt, ginger, garlic and tandoori spices, chargrilled with a smoky crust.</p></div>
+        <div class="dish"><header><span>Tandoori Lamb Tikka</span><span>£12.99</span></header><p>Boneless lamb in yoghurt, ginger, garlic and bold spices, roasted in the tandoor.</p></div>
+        <div class="dish"><header><span>Lamb Chapli Kebab</span><span>£13.99</span></header><p>Minced lamb patties with coriander, onions and green chillies, pan-seared until crisp.</p></div>
+      </div>
+    </div>
+
+    <div class="panel" id="lamb" role="tabpanel">
+      <h3>Lamb curries</h3><p class="note">Cooked in our own homemade gravies</p>
+      <div class="dishes">
+        <div class="dish"><header><span>Lamb Bhuna</span><span>£13.99</span></header><p>Lamb cooked slowly with onions, tomatoes and roasted spices in a thick, rich gravy.</p></div>
+        <div class="dish"><header><span>Lamb Curry</span><span>£13.50</span></header><p>Lamb in a traditional onion and tomato sauce with ginger, garlic and aromatic spices.</p></div>
+        <div class="dish"><header><span>Lamb Korma</span><span>£13.50</span></header><p>A mild, creamy sauce with cashew nuts, coconut and delicate spices.</p></div>
+        <div class="dish"><header><span>Lamb Saag</span><span>£13.50</span></header><p>Lamb in a smooth spinach gravy with fresh garlic, ginger and traditional spices.</p></div>
+        <div class="dish"><header><span>Lamb Keema</span><span>£14.99</span></header><p>Finely minced lamb with onions, tomatoes, ginger and garlic.</p></div>
+        <div class="dish"><header><span>Lamb Rara</span><span>£13.99</span></header><p>A Punjabi speciality of lamb pieces and minced lamb in a thick, rich, spicy gravy.</p></div>
+      </div>
+    </div>
+
+    <div class="panel" id="veg" role="tabpanel">
+      <h3>Vegetarian curries</h3><p class="note">Paneer, vegetables and chickpeas</p>
+      <div class="dishes">
+        <div class="dish"><header><span>Paneer Butter Masala</span><span>£9.99</span></header><p>Soft paneer in our homemade tomato and butter gravy, finished with cream.</p></div>
+        <div class="dish"><header><span>Paneer Tikka Masala</span><span>£9.99</span></header><p>Tandoor-charred paneer with peppers and onions in a fresh tomato masala.</p></div>
+        <div class="dish"><header><span>Paneer Karahi</span><span>£10.99</span></header><p>Paneer with crunchy peppers, onions and tomatoes in a freshly made karahi masala.</p></div>
+        <div class="dish"><header><span>Paneer Lababdar</span><span>£10.99</span></header><p>Paneer in a luxurious tomato and cashew gravy with butter and cream.</p></div>
+        <div class="dish"><header><span>Methi Muttar Malai</span><span>£11.99</span></header><p>Green peas and fenugreek leaves in a silky, creamy sauce.</p></div>
+        <div class="dish"><header><span>Navratna Korma</span><span>£10.99</span></header><p>A royal medley of vegetables, fruits and nuts in a delicate, creamy korma.</p></div>
+        <div class="dish"><header><span>Chana Masala (V)</span><span>£9.99</span></header><p>Chickpeas in a rich tomato gravy with aromatic spices. Gluten free on request.</p></div>
+        <div class="dish"><header><span>Shabnam Curry</span><span>£11.99</span></header><p>Mushrooms and green peas cooked together in a rich homemade masala gravy.</p></div>
+      </div>
+    </div>
+
+    <div class="panel" id="desserts" role="tabpanel">
+      <h3>Desserts</h3><p class="note">Plus ten ice cream flavours at £5.99</p>
+      <div class="dishes">
+        <div class="dish"><header><span>Gulab Jamun (3 pcs)</span><span>£4.99</span></header><p>Soft milk dumplings soaked in fragrant sugar syrup, served warm.</p></div>
+        <div class="dish"><header><span>Rasmalai (2 pcs)</span><span>£4.99</span></header><p>Cottage cheese dumplings in sweetened milk with cardamom and saffron.</p></div>
+        <div class="dish"><header><span>Gajar Halwa</span><span>£4.99</span></header><p>Grated carrots cooked in ghee and milk with cardamom, garnished with nuts.</p></div>
+        <div class="dish"><header><span>Live Gujarati Mohanthal</span><span>£5.99</span></header><p>Gram flour fudge roasted in pure ghee with cardamom, made fresh to order.</p></div>
+        <div class="dish"><header><span>Chocolate Brownie Sizzler</span><span>£6.99</span></header><p>Fudgy chocolate brownie served sizzling with a scoop of vanilla ice cream.</p></div>
+      </div>
+    </div>
+
+    <p class="menu-foot">Prices as shown on our current menu. Please tell us about any allergies when you order.</p>
+  </div>
+</section>
+
+<section class="lounge" id="lounge">
+  <div class="wrap grid">
+    <img class="tall" src="img/private.webp" alt="Resham's lounge area with pink velvet chairs, carved screens and a living plant ceiling" loading="lazy">
+    <div class="txt">
+      <h2>Stay for drinks.</h2>
+      <p>There's a full bar and a lounge with velvet seating and carved screens. Bring the family, a date, or the whole group. Call ahead and we'll have your table ready.</p>
+      <a class="btn btn-gold" href="tel:07792291239">Reserve on 07792 291239</a>
+    </div>
+    <img src="img/bar.webp" alt="The bar at Resham, lit in blue with beer taps and shelves of spirits" loading="lazy">
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2>What people say</h2>
+    <p class="score">4.6 on Google from 48 reviews</p>
+    <div class="quotes">
+      <blockquote><p>"One of the best Indian dining experiences! The food was full of flavour, the service was brilliant, and the staff made us feel very welcome."</p><cite>Dhaval Bhrambhatt, Google review</cite></blockquote>
+      <blockquote><p>"The food is amazing and the drinks are best here. The atmosphere is 10 out of 10, definitely coming back."</p><cite>Nishit Patel, Google review</cite></blockquote>
+      <blockquote><p>"The food was delicious, full of flavour, and exceeded my expectations."</p><cite>Roshankumar Chaudhari, Google review</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div>
+      <h2>Come and see us</h2>
+      <dl>
+        <dt>ADDRESS</dt><dd>785–787 London Road<br>Thornton Heath CR7 6AW</dd>
+        <dt>HOURS</dt><dd>Monday to Sunday<br>3pm to 11pm</dd>
+        <dt>PHONE</dt><dd><a href="tel:07792291239">07792 291239</a></dd>
+        <dt>ALSO</dt><dd>Dine in, collection and delivery</dd>
+      </dl>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="tel:07792291239">Call to book</a>
+        <a class="btn btn-line" href="https://maps.google.com/?q=Resham+Restaurant+785+London+Rd+Thornton+Heath+CR7+6AW">Get directions</a>
+      </div>
+    </div>
+    <iframe title="Map showing Resham on London Road, Thornton Heath" loading="lazy" src="https://maps.google.com/maps?q=Resham%20Restaurant%2C%20785%20London%20Rd%2C%20Thornton%20Heath%20CR7%206AW&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>Resham Restaurant &amp; Lounge · 785–787 London Road, Thornton Heath · Website preview by <a href="https://sitepilots.co.uk">SitePilots</a></footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:07792291239">Call</a>
+  <a href="#menu">Menu</a>
+  <a href="https://maps.google.com/?q=Resham+Restaurant+785+London+Rd+Thornton+Heath+CR7+6AW">Directions</a>
+</nav>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===b.dataset.t)});
+    var m=document.getElementById('menu');if(m.getBoundingClientRect().top<0)m.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
