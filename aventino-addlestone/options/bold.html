@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Aventino · Bold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c8202e;--dark:#1c1715;--cream:#fff6ea;--green:#1f7a45;--yellow:#ffd25a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--dark);font:400 17px/1.55 'DM Sans',system-ui,sans-serif}
+img{display:block;max-width:100%}a{color:inherit}
+.w{width:min(1180px,100% - 40px);margin:auto}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:.01em}
+.top{background:var(--dark);color:var(--cream)}
+.top .w{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{font-family:Anton;font-size:30px;text-decoration:none;color:var(--yellow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;border:3px solid var(--dark);box-shadow:4px 4px 0 var(--dark);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--dark)}
+.b-red{background:var(--red);color:#fff}.b-green{background:var(--green);color:#fff}.b-yel{background:var(--yellow)}
+.top .btn{min-height:42px;border-color:var(--yellow);box-shadow:3px 3px 0 var(--yellow)}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px;padding:60px 0 0}
+.hero h1{font-size:clamp(64px,10vw,150px)}
+.hero h1 span{color:var(--yellow)}
+.hero p{font-size:19px;max-width:40ch;margin:22px 0 28px;opacity:.95}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:60px}
+.hero .plate{align-self:end;position:relative}
+.hero .plate img{width:100%;max-width:520px;margin-left:auto;border-radius:50%;aspect-ratio:1;object-fit:cover;border:10px solid #fff;transform:translateY(18%)}
+.sticker{position:absolute;top:8%;left:4%;background:var(--yellow);color:var(--dark);border:3px solid var(--dark);border-radius:50%;width:120px;height:120px;display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.1;transform:rotate(-12deg)}
+.sticker b{font-family:Anton;font-size:34px;display:block}
+.ticker{background:var(--dark);color:var(--yellow);overflow:hidden;white-space:nowrap;font-family:Anton;font-size:26px;padding:12px 0}
+.ticker div{display:inline-block;animation:t 30s linear infinite}
+@keyframes t{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}}
+.menu{padding:90px 0}
+.menu h2{font-size:clamp(52px,8vw,110px);margin-bottom:10px}
+.menu .sub{margin:0 0 24px;max-width:50ch}
+.tabs{position:sticky;top:0;z-index:5;background:var(--cream);padding:12px 0;display:flex;gap:10px;overflow-x:auto;margin-bottom:24px;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;font-family:Anton;font-size:20px;text-transform:uppercase;padding:10px 20px;border:3px solid var(--dark);border-radius:12px;background:#fff;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--dark);color:var(--yellow)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.it{background:#fff;border:3px solid var(--dark);border-radius:16px;padding:18px}
+.it:nth-child(3n+2){background:#ffe9cf}.it:nth-child(3n){background:#e8f3ea}
+.it h3{font-size:24px;display:flex;justify-content:space-between;gap:10px}
+.it h3 span{color:var(--red)}
+.it p{margin:6px 0 0;font-size:15px}
+.real{background:var(--green);color:#fff;padding:80px 0}
+.real .w{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
+.real h2{font-size:clamp(44px,6vw,80px);grid-column:1/-1;margin-bottom:10px}
+.real img{border-radius:16px;border:4px solid #fff;aspect-ratio:1;object-fit:cover;width:100%}
+.rev{padding:80px 0}
+.rev h2{font-size:clamp(44px,6vw,80px)}
+.rev .big{font-family:Anton;font-size:clamp(90px,14vw,200px);color:var(--red);line-height:.9}
+.rev .row{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.qs{display:grid;gap:14px}
+.qs blockquote{margin:0;background:#fff;border:3px solid var(--dark);border-radius:14px;padding:16px 18px;font-weight:500}
+.qs cite{display:block;font-style:normal;font-size:14px;opacity:.7;margin-top:4px}
+.visit{background:var(--dark);color:var(--cream);padding:80px 0}
+.visit .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.visit h2{font-size:clamp(44px,6vw,80px);color:var(--yellow);margin-bottom:16px}
+.visit .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.visit .btn{border-color:var(--cream);box-shadow:4px 4px 0 var(--cream)}
+.visit img{border-radius:16px;border:4px solid var(--yellow)}
+footer{background:var(--dark);color:#a99;text-align:center;padding:0 0 110px;font-size:13px}
+.bar{display:none}
+@media(max-width:860px){.hero .w,.visit .w,.rev .row{grid-template-columns:1fr}.hero .plate img{transform:none;max-width:320px;margin:0 auto 40px}.items{grid-template-columns:1fr}.real .w{grid-template-columns:1fr 1fr}
+.bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;border-top:3px solid var(--dark)}.bar a{min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none}.bar a:nth-child(1){background:var(--red);color:#fff}.bar a:nth-child(2){background:var(--yellow)}.bar a:nth-child(3){background:var(--green);color:#fff}}
+</style></head><body>
+<div class="top"><div class="w"><a class="logo" href="#">AVENTINO</a><a class="btn b-red" href="tel:01932988668">Book a table</a></div></div>
+<section class="hero"><div class="w">
+  <div>
+    <h1>Pizza. Pasta. <span>Addlestone.</span></h1>
+    <p>Proper Italian on Station Road. Pizzas from £9.90, fresh pasta, risotto and grills, and nothing on the menu over £30.</p>
+    <div class="ctas"><a class="btn b-yel" href="tel:01932988668">Call 01932 988668</a><a class="btn b-green" id="wa" href="#">Book on WhatsApp</a></div>
+  </div>
+  <div class="plate"><img src="../img/pizza-800.jpg" alt="A Margherita pizza from Aventino"><div class="sticker"><div><b>4.9</b>152 reviews</div></div></div>
+</div></section>
+<div class="ticker" aria-hidden="true"><div>MARGHERITA ★ QUATTRO FORMAGGI ★ FRUTTI DI MARE ★ RISOTTO AI FUNGHI ★ FILETTO AL PEPE ★ CALAMARI FRITTI ★ PENNE AL FORNO ★ MARGHERITA ★ QUATTRO FORMAGGI ★ FRUTTI DI MARE ★ RISOTTO AI FUNGHI ★ FILETTO AL PEPE ★ CALAMARI FRITTI ★ PENNE AL FORNO ★ </div></div>
+<section class="menu w" id="menu"><h2>The menu</h2><p class="sub">Pick a section. Ask about tonight's specials and desserts.</p><div class="tabs" role="tablist"></div><div class="items"></div></section>
+<section class="real"><div class="w"><h2>Real plates, real tables</h2><img src="../img/spaghetti-700.jpg" alt="Spaghetti at Aventino" loading="lazy"><img src="../img/table-800.jpg" alt="Pizza and pasta at Aventino" loading="lazy"><img src="../img/shopfront-800.jpg" alt="Aventino shopfront" loading="lazy"></div></section>
+<section class="rev w" id="reviews"><div class="row"><div><div class="big">4.9</div><h2>152 reviews</h2></div><div class="qs"></div></div></section>
+<section class="visit"><div class="w">
+  <div><h2>Find us</h2><p><b>198 Station Road, Addlestone KT15 2PD</b></p><p>Tuesday to Sunday, 5pm to 11pm. Closed Monday.<br>Free parking for three hours behind the station.</p>
+  <div class="ctas"><a class="btn b-red" href="tel:01932988668">Call</a><a class="btn b-green" href="https://maps.google.com/?q=Aventino+Ristorante+Cafe+198+Station+Road+Addlestone">Directions</a></div></div>
+  <img src="../img/table-1400.jpg" alt="Dinner at Aventino" loading="lazy">
+</div></section>
+<footer>Aventino Ristorante Cafe · Website preview by <a href="https://sitepilots.co.uk">SitePilots</a></footer>
+<nav class="bar"><a href="tel:01932988668">Call</a><a href="#menu">Menu</a><a href="https://maps.google.com/?q=Aventino+Ristorante+Cafe+198+Station+Road+Addlestone">Directions</a></nav>
+<script src="menu.js"></script>
+<script>
+AVmenu(document.querySelector('.tabs'),document.querySelector('.items'),function(d){return '<div class="it"><h3>'+d[0]+'<span>£'+d[1]+'</span></h3><p>'+d[2]+'</p></div>'});
+document.querySelector('.qs').innerHTML=AV.quotes.map(function(q){return '<blockquote>“'+q[0]+'”<cite>'+q[1]+'</cite></blockquote>'}).join('');
+document.getElementById('wa').href=AVwa();
+</script>
+</body></html>

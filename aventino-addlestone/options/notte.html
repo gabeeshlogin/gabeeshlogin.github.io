@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Aventino · Notte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a09;--bg2:#15120f;--ink:#efe6d6;--muted:#9b8f7e;--gold:#c9a46a;--line:rgba(201,164,106,.25)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif}
+img{display:block;max-width:100%}a{color:inherit}
+.w{width:min(1200px,100% - 40px);margin:auto}
+h1,h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1;margin:0}
+header{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s}
+header.s{background:rgba(11,10,9,.92);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:'Bodoni Moda',serif;font-size:22px;letter-spacing:.42em;text-decoration:none}
+.nav nav{display:flex;gap:34px;font-size:12px;letter-spacing:.28em}.nav nav a{text-decoration:none;color:var(--muted)}.nav nav a:hover{color:var(--ink)}
+.lnk{font-size:12px;letter-spacing:.28em;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px;color:var(--gold)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero .txt{padding:120px 6vw 60px max(20px,calc((100vw - 1200px)/2))}
+.hero h1{font-size:clamp(56px,8vw,118px);letter-spacing:-.01em}
+.hero h1 small{display:block;font-family:Jost;font-size:13px;letter-spacing:.42em;color:var(--gold);margin-bottom:28px;font-weight:400}
+.hero p{color:var(--muted);max-width:36ch;margin:28px 0 36px}
+.hero .img{height:100vh;position:relative;overflow:hidden}
+.hero .img img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.28em}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.btn.f{background:var(--gold);color:var(--bg)}
+.line{display:flex;gap:40px;justify-content:center;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.28em;color:var(--muted);flex-wrap:wrap}
+.menu{padding:130px 0}
+.menu .head{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;margin-bottom:50px}
+.menu h2{font-size:clamp(48px,6vw,84px)}
+.menu .head p{color:var(--muted);align-self:end;max-width:40ch}
+.tabs{display:flex;gap:34px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:0 0 16px;font-size:12px;letter-spacing:.28em;color:var(--muted);white-space:nowrap;border-bottom:1px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
+.items{columns:2;column-gap:80px}
+.it{break-inside:avoid;padding:22px 0;border-bottom:1px solid rgba(201,164,106,.12)}
+.it h3{font-family:'Bodoni Moda',serif;font-weight:500;font-size:22px;margin:0;display:flex;justify-content:space-between;gap:20px}
+.it h3 span{font-family:Jost;font-size:16px;color:var(--gold)}
+.it p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.band{position:relative;height:70vh;min-height:420px;overflow:hidden}
+.band img{width:100%;height:100%;object-fit:cover;opacity:.4}
+.band blockquote{position:absolute;inset:auto 0 12% 0;margin:0;text-align:center;padding:0 20px}
+.band p{font-family:'Bodoni Moda',serif;font-size:clamp(28px,4vw,52px);max-width:22ch;margin:0 auto 14px;line-height:1.15}
+.band cite{font-style:normal;font-size:12px;letter-spacing:.28em;color:var(--gold)}
+.reviews{padding:110px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.reviews p{font-family:'Bodoni Moda',serif;font-size:21px;line-height:1.4;margin:0 0 14px}
+.reviews cite{font-style:normal;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.score{grid-column:1/-1;text-align:center;font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.visit{background:var(--bg2);padding:110px 0}
+.visit .w{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center}
+.visit h2{font-size:clamp(44px,5vw,72px);margin-bottom:30px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:14px 30px;margin:0 0 36px}
+.visit dt{font-size:12px;letter-spacing:.28em;color:var(--gold);padding-top:4px}.visit dd{margin:0}
+.visit img{filter:grayscale(.2)}
+footer{text-align:center;padding:36px 0 110px;color:var(--muted);font-size:13px}
+.bar{display:none}
+@media(prefers-reduced-motion:no-preference){.hero .img img{animation:z 20s ease-out both}@keyframes z{from{transform:scale(1.08)}to{transform:none}}}
+@media(max-width:860px){.nav nav,.nav .lnk{display:none}.hero{grid-template-columns:1fr}.hero .img{height:60vh;order:-1}.hero .txt{padding:40px 20px 60px}.menu .head,.visit .w{grid-template-columns:1fr;gap:20px}.items{columns:1}.reviews{grid-template-columns:1fr}
+.bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--bg);border-top:1px solid var(--line)}.bar a{min-height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:12px;letter-spacing:.24em}.bar a:first-child{background:var(--gold);color:var(--bg)}}
+</style></head><body>
+<header id="hd"><div class="w nav"><a class="logo" href="#">AVENTINO</a><nav><a href="#menu">MENU</a><a href="#reviews">REVIEWS</a><a href="#visit">VISIT</a></nav><a class="lnk" href="tel:01932988668">RESERVE</a></div></header>
+<section class="hero">
+  <div class="txt">
+    <h1><small>RISTORANTE · ADDLESTONE</small>Dinner,<br>the Italian way.</h1>
+    <p>Fresh pasta, pizza from the oven and grilled fish on Station Road. Open every evening but Monday, from five until eleven.</p>
+    <a class="btn f" href="tel:01932988668">RESERVE · 01932 988668</a>
+  </div>
+  <div class="img"><img src="../img/fork-2000.jpg" alt="Spaghetti twirled on a fork" fetchpriority="high"></div>
+</section>
+<div class="line"><span>4.9 · 152 GOOGLE REVIEWS</span><span>PIZZAS FROM £9.90</span><span>TUE–SUN · 5PM–11PM</span></div>
+<section class="menu w" id="menu">
+  <div class="head"><h2>The menu</h2><p>Thirty-six dishes from our kitchen, everything under £30. Ask your server about tonight's specials and desserts.</p></div>
+  <div class="tabs" role="tablist"></div><div class="items"></div>
+</section>
+<section class="band"><img src="../img/s1-2000.jpg" alt="A candlelit restaurant table" loading="lazy"><blockquote><p>“Pasta al dente and excellent Tiramisu.”</p><cite>GORDOJOE · TRIPADVISOR</cite></blockquote></section>
+<section class="w reviews" id="reviews"></section>
+<section class="visit" id="visit"><div class="w">
+  <div><h2>Find us</h2><dl><dt>ADDRESS</dt><dd>198 Station Road<br>Addlestone KT15 2PD</dd><dt>HOURS</dt><dd>Tuesday to Sunday, 5pm to 11pm<br>Closed Monday</dd><dt>RESERVE</dt><dd><a href="tel:01932988668">01932 988668</a></dd><dt>PARKING</dt><dd>Free for three hours behind the station</dd></dl>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn f" href="tel:01932988668">CALL</a><a class="btn" id="wa" href="#">WHATSAPP</a><a class="btn" href="https://maps.google.com/?q=Aventino+Ristorante+Cafe+198+Station+Road+Addlestone">DIRECTIONS</a></div></div>
+  <img src="../img/shopfront-800.jpg" alt="Aventino's shopfront" loading="lazy">
+</div></section>
+<footer>Aventino Ristorante Cafe · Website preview by <a href="https://sitepilots.co.uk">SitePilots</a> · Some photos are illustrative</footer>
+<nav class="bar"><a href="tel:01932988668">RESERVE</a><a href="#menu">MENU</a></nav>
+<script src="menu.js"></script>
+<script>
+AVmenu(document.querySelector('.tabs'),document.querySelector('.items'),function(d){return '<div class="it"><h3>'+d[0]+'<span>£'+d[1]+'</span></h3><p>'+d[2]+'</p></div>'});
+document.getElementById('reviews').innerHTML='<div class="score">4.9 ON GOOGLE · 152 REVIEWS</div>'+AV.quotes.slice(1).map(function(q){return '<blockquote style="margin:0"><p>“'+q[0]+'”</p><cite>'+q[1].toUpperCase()+'</cite></blockquote>'}).join('');
+document.getElementById('wa').href=AVwa();
+addEventListener('scroll',function(){document.getElementById('hd').classList.toggle('s',scrollY>60)},{passive:true});
+</script>
+</body></html>
