@@ -91,9 +91,9 @@ footer a{color:var(--gold)}
 .menu{height:175vh;position:relative}
 .mst{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:86px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 1.4rem)}
 .mh h2{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1}
-.slots{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,3vw,3rem);margin:1.1rem 0;min-height:0}
+.slots{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.6rem,3vw,3rem);margin:1.1rem 0;min-height:0}
 .slot{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-height:0;-webkit-tap-highlight-color:transparent;text-align:center}
-.slot i{flex:1;width:100%;max-width:250px;border:1px solid var(--line);border-radius:999px 999px 0 0;transition:border-color .5s,background .5s}
+.slot i{flex:1;width:100%;max-width:320px;border:1px solid var(--line);border-radius:999px 999px 0 0;transition:border-color .5s,background .5s}
 .slot.on i{border-color:var(--gold);background:linear-gradient(rgba(201,162,75,0),rgba(201,162,75,.09))}
 .slot b{font:400 clamp(1.1rem,2.4vw,1.8rem)/1.1 "Cormorant Garamond",serif;margin-top:.8rem;color:var(--mute);transition:color .4s}
 .slot.on b{color:var(--ink)}
@@ -109,16 +109,15 @@ footer a{color:var(--gold)}
 <main id="top">
 <header class="hero pad"><div>
 <h1 class="rv rise">Oud for people who don’t rush.</h1>
-<p class="rv rise d1">Three small-batch oud fragrances, aged before they are bottled. Worn close, remembered later.</p>
+<p class="rv rise d1">Two eau de parfums to start, 100 ml each. Temptation is fresh and citrus. After Dark is smoky oud.</p>
 <div class="cta rv rise d2"><a class="btn" href="#collection">See the collection</a><a class="lnk" href="#story">Our story</a></div></div>
 <div class="hint caps"><i></i>Scroll</div></header>
 
 <section id="collection" class="menu"><div class="mst pad">
 <div class="mh rv rise"><h2>Choose your oud.</h2></div>
 <div class="slots">
-<button class="slot" data-i="1"><i></i><b>Amber Rose</b><small>Saffron · Taif rose · Amber</small></button>
-<button class="slot on" data-i="0"><i></i><b>Oud Noir</b><small>Pepper · Leather · Aged oud</small></button>
-<button class="slot" data-i="2"><i></i><b>Santal Layl</b><small>Sandalwood · Cardamom · Oud</small></button>
+<button class="slot on" data-i="0"><i></i><b>Temptation</b><small>Fresh · Citrus · Sophisticated</small></button>
+<button class="slot" data-i="1"><i></i><b>After Dark</b><small>Dark · Oud · Smoky</small></button>
 </div>
 <div class="det" id="det"><div><h3 id="dn"></h3><span class="caps" id="dnotes"></span></div><p id="dd"></p><div class="dr"><b id="dp"></b><a class="btn" href="#enquire">Enquire</a></div></div>
 </div></section>
@@ -129,15 +128,15 @@ footer a{color:var(--gold)}
 <img class="lg rv rise" data-l="full" alt="Oud Amore">
 <h2 class="rv rise d1">Oud takes years to become oil. The wait is the point.</h2>
 <div class="tx"><p class="rv rise">Agarwood darkens slowly, only after the tree has been wounded, and the resin inside is what perfumers prize. There is no way to hurry it and we have stopped trying.</p>
-<p class="rv rise d1">Every Oud Amore fragrance is blended in small batches and left to rest before it is bottled. Fewer bottles, more depth in each.</p></div>
+<p class="rv rise d1">We are starting with two: Temptation, fresh and citrus, and After Dark, dark and smoky. More will follow.</p></div>
 </div></section>
 
 <section id="wear" class="wear pad">
 <h2 class="rv rise">How it wears</h2>
 <div class="tlw"><i id="tl"></i>
-<div class="rv rise"><span class="caps">The first ten minutes</span><h3>Bright, then settling</h3><p>Spice and rose lift off the skin. Spray the wrists and neck, and leave them alone.</p></div>
-<div class="rv rise"><span class="caps">Two hours in</span><h3>The heart arrives</h3><p>Resin, sandalwood and amber fold into one warm shape that sits close to you.</p></div>
-<div class="rv rise"><span class="caps">The next morning</span><h3>Still there</h3><p>The oud base lingers on skin and fabric. It is the part people remember.</p></div>
+<div class="rv rise"><span class="caps">The first ten minutes</span><h3>Bright, then settling</h3><p>The top notes lift off the skin first. Spray the wrists and neck, and leave them alone.</p></div>
+<div class="rv rise"><span class="caps">Two hours in</span><h3>The heart arrives</h3><p>The middle settles into one warm shape that sits close to you.</p></div>
+<div class="rv rise"><span class="caps">The next morning</span><h3>Still there</h3><p>The base lingers on skin and fabric. It is the part people remember.</p></div>
 </div></section>
 
 <section id="enquire" class="end pad">
@@ -176,22 +175,24 @@ const dl=new THREE.DirectionalLight(0xffe0a8,1.4);dl.position.set(3,4,5);S.add(d
 const gold=new THREE.MeshStandardMaterial({color:0xd4a949,metalness:1,roughness:.2,envMapIntensity:1.5});
 const glass=new THREE.MeshStandardMaterial({color:0xfff2d6,metalness:.1,roughness:.05,transparent:true,opacity:.3,envMapIntensity:1.8,depthWrite:false});
 const liq=new THREE.MeshStandardMaterial({color:0x9a5f12,metalness:.2,roughness:.25,emissive:0x2a1503,transparent:true,opacity:.92});
-const G=THREE,D=[["Oud Noir","Pepper · Leather · Aged oud","The darkest of the three. Pepper opens it, then smoked leather, then a long oud base that stays on a scarf for days.","£165 · 50 ml"],["Amber Rose","Saffron · Taif rose · Amber","Rose with the sweetness removed. Warm, a little resinous, and easy to wear to dinner.","£155 · 50 ml"],["Santal Layl","Sandalwood · Cardamom · Smoked oud","Creamy sandalwood over smoked oud, with a thread of cardamom. The one people ask about in lifts.","£175 · 50 ml"]];
-const det=$('#det'),menu=$('#collection'),sl=[...document.querySelectorAll('.slot')],slE=[0,1,2].map(i=>document.querySelector(`.slot[data-i="${i}"] i`));
-const gm=(a0,flat)=>{const m=new G.MeshPhysicalMaterial({color:0xfff6e4,metalness:0,roughness:.03,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:3,transparent:true,side:G.DoubleSide,depthWrite:false,flatShading:!!flat});m.customProgramCacheKey=()=>a0+flat;m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','float fr=pow(1.0-abs(dot(normal,normalize(vViewPosition))),2.0);gl_FragColor=vec4(outgoingLight,clamp('+a0+'+fr*.9,0.,1.));')};return m};
-const GL=gm('.05',0);
-const G8=gm('.05',1),SOL=gm('.32',0);
-const LQ=new G.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,metalness:.1,roughness:.12,clearcoat:1,clearcoatRoughness:.08,emissive:0x2a1202,transparent:true,opacity:.96,side:G.DoubleSide,envMapIntensity:1.3});
+const G=THREE,D=[["Temptation","Fresh · Citrus · Sophisticated","A fresh citrus fragrance with a polished, grown-up finish. The brighter of the two.","100 ml eau de parfum"],["After Dark","Dark · Oud · Smoky","Dark, smoky oud. The deeper of the two, made for the evening.","100 ml eau de parfum"]];
+const det=$('#det'),menu=$('#collection'),sl=[...document.querySelectorAll('.slot')],slE=[0,1].map(i=>document.querySelector(`.slot[data-i="${i}"] i`));
+const GL=new G.MeshPhysicalMaterial({color:0xfff4dc,metalness:0,roughness:.04,transparent:true,opacity:.2,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:2.4,side:G.DoubleSide,depthWrite:false});
+const G8=GL.clone();G8.flatShading=true;const SOL=GL.clone();SOL.opacity=.45;
+const LQ=new G.MeshStandardMaterial({color:0xb5700f,metalness:.15,roughness:.1,emissive:0x3d1f04,transparent:true,opacity:.93,side:G.DoubleSide,envMapIntensity:1.6});
 const V=a=>a.map(q=>new G.Vector2(q[0],q[1])),cap=(r,y)=>[1,2,3,4,5].map(i=>[r*(1-i/5),y]);
-const mk=(geo,top)=>{const P=geo.attributes.position,idx=[],col=new Float32Array(P.count*3);let lo=1e9;for(let i=0;i<P.count;i++)lo=Math.min(lo,P.getY(i));for(let i=0;i<P.count;i++){const y=P.getY(i);if(y>top-1e-4)idx.push(i);const k=(y-lo)/(top-lo);col.set([.42+.58*k,.2+.5*k,.03+.1*k],i*3)}geo.setAttribute('color',new G.BufferAttribute(col,3));return{geo,top,idx}};
+const mk=(geo,top)=>{const P=geo.attributes.position,idx=[];for(let i=0;i<P.count;i++)if(P.getY(i)>top-1e-4)idx.push(i);return{geo,top,idx}};
 const lq=(w,top,seg)=>mk(new G.LatheGeometry(V([[0,w[0][1]],...w,...cap(w[w.length-1][0],top)]),seg),top);
 function slosh(L,a,b,m,t){const P=L.geo.attributes.position;for(const i of L.idx){const x=P.getX(i),z=P.getZ(i);P.setY(i,L.top+a*x+b*z+m*Math.sin(Math.hypot(x,z)*10-t*9))}P.needsUpdate=true;L.geo.computeVertexNormals()}
+const BLK=new G.MeshPhysicalMaterial({color:0x0b0b0b,metalness:.3,roughness:.18,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:1.6});
+const tint=(geo,t)=>{const P=geo.attributes.position,c=geo.attributes.color,a=t?[.28,.1,.02]:[.6,.44,.14],b=t?[.66,.32,.07]:[1,.86,.5];for(let i=0;i<P.count;i++){const k=Math.max(0,Math.min(1,(P.getY(i)+.42)/.77));c.setXYZ(i,a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k)}c.needsUpdate=true};
+const LT=['TEMPTATION','AFTER DARK'].map(n=>{const c=document.createElement('canvas');c.width=256;c.height=300;const x=c.getContext('2d'),tx=new G.CanvasTexture(c),im=new Image();tx.encoding=G.sRGBEncoding;const d=()=>{x.fillStyle='#050403';x.fillRect(0,0,256,300);x.strokeStyle='#c9a24b';x.lineWidth=5;x.strokeRect(8,8,240,284);if(im.naturalWidth)x.drawImage(im,64,28,128,128*im.naturalHeight/im.naturalWidth);x.fillStyle='#d9b45c';x.textAlign='center';x.font='500 20px Georgia,serif';x.fillText('OUD AMORE',128,178);x.font='600 25px Georgia,serif';x.fillText(n,128,224);x.font='13px Georgia,serif';x.fillText('EAU DE PARFUM · 100 ml',128,262);tx.needsUpdate=true};d();im.onload=d;im.src=L.mark;return tx});
 function bottle(t){
  const g=new G.Group(),ad=(geo,m,y,o)=>{const x=new G.Mesh(geo,m);x.position.y=y||0;x.renderOrder=o||0;g.add(x);return x},cy=(a,b,h,s)=>new G.CylinderGeometry(a,b,h,s||48);let L;
- if(t==0){const sh=new G.Shape(),w=.5,h=.62,r=.14;sh.moveTo(-w+r,-h);sh.lineTo(w-r,-h);sh.quadraticCurveTo(w,-h,w,-h+r);sh.lineTo(w,h-r);sh.quadraticCurveTo(w,h,w-r,h);sh.lineTo(-w+r,h);sh.quadraticCurveTo(-w,h,-w,h-r);sh.lineTo(-w,-h+r);sh.quadraticCurveTo(-w,-h,-w+r,-h);
+ if(1){const sh=new G.Shape(),w=.5,h=.62,r=.14;sh.moveTo(-w+r,-h);sh.lineTo(w-r,-h);sh.quadraticCurveTo(w,-h,w,-h+r);sh.lineTo(w,h-r);sh.quadraticCurveTo(w,h,w-r,h);sh.lineTo(-w+r,h);sh.quadraticCurveTo(-w,h,-w,h-r);sh.lineTo(-w,-h+r);sh.quadraticCurveTo(-w,-h,-w+r,-h);
   const eg=new G.ExtrudeGeometry(sh,{depth:.34,bevelEnabled:true,bevelThickness:.1,bevelSize:.08,bevelSegments:5,curveSegments:10});eg.translate(0,0,-.17);
-  const bx=new G.BoxGeometry(.78,.77,.34,12,1,8);bx.translate(0,-.035,0);L=mk(bx,.35);ad(bx,LQ,0,1);ad(eg,GL,0,2);ad(new G.BoxGeometry(.9,.14,.4),SOL,-.55,2);
-  ad(new G.BoxGeometry(.5,.26,.02),gold,-.05).position.z=.3;ad(cy(.15,.18,.16),gold,.8);ad(cy(.3,.3,.05),gold,.9);ad(cy(.27,.27,.6),gold,1.22)}
+  const bx=new G.BoxGeometry(.78,.77,.34,12,1,8);bx.translate(0,-.035,0);L=mk(bx,.35);tint(bx,t);ad(bx,LQ,0,1);ad(eg,GL,0,2);ad(new G.BoxGeometry(.9,.14,.4),SOL,-.55,2);
+  ad(new G.PlaneGeometry(.5,.585),new G.MeshBasicMaterial({map:LT[t]}),-.02,3).position.z=.28;ad(cy(.15,.18,.16),gold,.8);ad(cy(.3,.3,.05),gold,.9);ad(cy(.27,.27,.6),BLK,1.22)}
  else if(t==1){const o=[[0,-.72],[.5,-.72],[.66,-.62],[.74,-.3],[.74,.1],[.66,.45],[.4,.66],[.2,.72],[.17,.8]];
   L=lq([[.44,-.6],[.6,-.5],[.67,-.28],[.67,.1],[.59,.4]],.4,64);ad(L.geo,LQ,0,1);ad(new G.LatheGeometry(V(o),64),GL,0,2);
   ad(new G.LatheGeometry(V([[0,-.72],[.5,-.72],[.64,-.64],[.7,-.5],[0,-.5]]),64),SOL,0,2);
@@ -202,7 +203,7 @@ function bottle(t){
  const bb=new G.Box3().setFromObject(g),k=2/(bb.max.y-bb.min.y),wr=new G.Group();g.scale.setScalar(k);g.position.y=-(bb.max.y+bb.min.y)/2*k;wr.add(g);wr.userData.L=L;return wr}
 const AF=[[0,0,-1.5,1],[.22,.55,-.05,1.05],[.5,-.55,0,1],[.8,.55,0,1],[1,0,.05,1.1]];
 function at(f,p){let i=0;while(i<f.length-2&&p>f[i+1][0])i++;const a=f[i],b=f[i+1];let u=Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0])));u=u*u*(3-2*u);return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u]}
-const B=[0,1,2].map(i=>{const m=bottle(i);S.add(m);return{m,L:m.userData.L,o:i*2.1,tx:0,tz:0,vtx:0,vtz:0,amp:0,f:1,ph:0,c:{x:0,y:0,s:1}}});
+const B=[0,1].map(i=>{const m=bottle(i);S.add(m);return{m,L:m.userData.L,o:i*2.1,tx:0,tz:0,vtx:0,vtz:0,amp:0,f:1,ph:0,c:{x:0,y:0,s:1}}});
 let sel=0;const fill=()=>{const d=D[sel];$('#dn').textContent=d[0];$('#dnotes').textContent=d[1];$('#dd').textContent=d[2];$('#dp').textContent=d[3]};fill();
 const sw=n=>{if(n==sel)return;sel=n;sl.forEach(s=>s.classList.toggle('on',+s.dataset.i==n));det.classList.add('sw');setTimeout(()=>{fill();det.classList.remove('sw')},300);B[n].vtx+=4;B[n].vtz+=2};
 sl.forEach(s=>{const n=+s.dataset.i;s.onclick=()=>sw(n);s.onmouseenter=()=>matchMedia('(hover:hover)').matches&&sw(n)});
@@ -220,9 +221,9 @@ const cl=(v,m)=>Math.max(-m,Math.min(m,v));let last=performance.now(),t=0;
  const q0=mt+mh-innerHeight*.3,q=Math.min(1,Math.max(0,(sy-q0)/Math.max(1,document.documentElement.scrollHeight-innerHeight-q0)));
  B.forEach((b,i)=>{
   let x,y,s,ry,vis=true;b.f+=((i==sel?1.1:.94)-b.f)*(1-Math.pow(.01,dt));
-  if(after){const gq=Math.min(1,Math.max(0,(q-.72)/.14));if(i||M||gq<=0)vis=false;x=.62;y=-.05;s=1.05*gq*gq*(3-2*gq);ry=t*.4+q*8}
+  if(after){if(i)vis=false;[x,y,s]=at(AF,q);if(M){x*=.8;s*=.7}ry=t*.4+q*8}
   else{const r=slE[i].getBoundingClientRect(),sx=(r.left+r.width/2)/innerWidth*2-1,syy=-((r.top+r.height/2)/innerHeight*2-1),ss=Math.max(.3,Math.min(1.05,r.height/innerHeight*hh*.74))*b.f;
-   const hx=i==0?(M?0:.5):(i==1?-2.2:2.2),hy=i==0?(M?.45:0):.2,hs=i==0?(M?.6:1.15):.7;
+   const hx=i==0?(M?0:.5):2.2,hy=i==0?(M?.3:0):.2,hs=i==0?(M?.72:1.15):.7;
    const ee=i==0?e:Math.min(1,Math.max(0,(u-.3)/.7)),e2=ee*ee*(3-2*ee);
    x=hx+(sx-hx)*e2+(i==0?Math.sin(e2*Math.PI)*.3:0);y=hy+(syy-hy)*e2+Math.sin(e2*Math.PI)*.1+Math.sin(t*1.2+b.o)*.012*e2;s=hs+(ss-hs)*e2;
    ry=(1-e2)*(t*.4+u*10+b.o)+e2*(i==sel?t*.7:Math.sin(t*.5+b.o)*.5)}
