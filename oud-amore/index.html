@@ -8,6 +8,9 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Oud Amore eau de parfum. Temptation, fresh and citrus. After Dark, smoky oud. 100 ml bottles in black and gold gift boxes.">
 <meta name="theme-color" content="#070605">
+<link rel="preload" as="image" href="img/bottle.png" fetchpriority="high">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,7 +29,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.04}
-#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
 #gl.on{opacity:1}
 main,footer{position:relative;z-index:1}
 .w{padding-left:var(--pad);padding-right:var(--padr)}
@@ -49,7 +52,10 @@ nav .ln a:hover{color:var(--gold);opacity:1}
 .hero h1{font-size:clamp(2.7rem,5.6vw,5.4rem);max-width:10ch}
 .hero p{margin-top:1.6rem;max-width:30rem;color:#d4cab6;font-size:1.06rem}
 .stage{position:relative}
+.poster{position:absolute;left:50%;top:50%;height:76%;max-width:58%;width:auto;object-fit:contain;transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect;transition:opacity .7s ease;pointer-events:none}
+.gl-ready .poster{opacity:0}
 .fb{display:none}
+.no3d .hero .fb{display:none!important}
 .no3d .fb{display:block;position:absolute;inset:8% 6%;width:88%;height:84%;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
 /* scent picker */
 .pick{position:relative;height:calc(100vh + 140vh);height:calc(100svh + 140vh)}
@@ -123,6 +129,7 @@ footer a{color:var(--gold);text-decoration:none}
  nav .ln a.x{display:none}
  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(70% 38% at 50% 30%,rgba(201,162,90,.17),transparent 72%)}
  .hero .stage{grid-row:1;min-height:46svh}
+ .poster{top:52%;height:89%;max-width:64%}
  .hero .tx{grid-row:2;padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 3rem)}
  .hero h1{font-size:clamp(2.4rem,10.5vw,3.4rem)}
  .hero p{font-size:1rem;margin-top:1.1rem}
@@ -173,7 +180,7 @@ footer a{color:var(--gold);text-decoration:none}
   <p class="rv up d2">Temptation and After Dark, two eau de parfums in 100 ml bottles. Fresh citrus for the day, smoky oud for the night.</p>
   <div class="acts rv up d3"><a class="btn" href="#scents">Choose your scent</a><a class="ul" href="#order">Order</a></div>
  </div>
- <div class="stage" id="heroStage"><img class="fb" src="img/temptation.jpg" alt="Oud Amore Temptation bottle and gift box"></div>
+ <div class="stage" id="heroStage"><img class="poster" src="img/bottle.png" alt="" fetchpriority="high" decoding="async"><img class="fb" src="img/temptation.jpg" alt="Oud Amore Temptation bottle and gift box"></div>
 </header>
 
 <section class="pick" id="scents">
@@ -304,6 +311,7 @@ function start(){
 const T=THREE,cv=document.getElementById('gl'),OA=window.OA;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=()=>innerWidth<=820;
+const POSTER=location.search.includes('poster');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
 R.setClearColor(0,0);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,60);C.position.set(0,0,9);
@@ -312,7 +320,7 @@ const FOVT=Math.tan(15*Math.PI/180);
 // studio environment: tall softboxes give the glass and cap their highlight lines
 {const E=new T.Scene();E.background=new T.Color(0x040302);
  const pan=(w,h,c,k,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
- pan(.9,9,0xfff1dc,7,-4.5,.5,3);pan(.5,9,0xffffff,5,4.2,0,2.6);pan(.35,9,0xffe8c4,4,2.2,0,-4.5);
+ pan(.45,9,0xfff1dc,3.4,-5,.5,2);pan(.5,9,0xffffff,5,4.2,0,2.6);pan(.35,9,0xffe8c4,4,2.2,0,-4.5);
  pan(5,3,0xffe2b0,2.2,0,6,1);pan(9,1.6,0xc98a34,2.6,0,-2.6,-5);pan(8,.8,0xffd9a0,.8,0,-4,3.5);
  const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.03).texture;pm.dispose()}
 
@@ -436,7 +444,7 @@ addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/inne
 
 function frame(now){
  requestAnimationFrame(frame);
- const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;t+=RM?0:dt;
+ const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;t+=(RM||POSTER)?0:dt;
  const L=OA.L;if(!L)return;
  const ky=1-Math.exp(-dt*(RM?60:13));sm+=(scrollY-sm)*ky;if(Math.abs(scrollY-sm)<.3)sm=scrollY;
  const pinEnd=L.pickTop+L.pinLen,active=sm<pinEnd+H*1.15;
@@ -459,7 +467,7 @@ function frame(now){
   const idleF=Math.sin(t*.55+i)*.3+(OA.sel===i?drag:0),idleB=-.55+Math.sin(t*.4+i*2)*.12;
   const sry=mix(idleB,idleF,b.role);
   if(i===0){
-   const heroRy=-.55+Math.sin(t*.45)*.35;
+   const heroRy=-.32+Math.sin(t*.45)*.22;
    p=lerpP(hero,slot,fl);
    p.x+=Math.sin(fl*Math.PI)*(M?.25:-.9);p.z+=Math.sin(fl*Math.PI)*1.2;
    ry=mix(heroRy,sry,fl)+(RM?0:fl*Math.PI*2);
@@ -480,8 +488,9 @@ function frame(now){
  });
  pu.uTime.value=t;pu.uScroll.value=sm/H;
  if(M&&shown){const o=1-.7*Math.sin(Math.PI*fl);if(Math.abs(o-(+cv.style.opacity||1))>.01)cv.style.opacity=o.toFixed(3)}else if(shown&&cv.style.opacity)cv.style.opacity='';
+ if(POSTER){dust.visible=false}
  R.render(S,C);
- if(!shown){requestAnimationFrame(()=>cv.classList.add('on'));setTimeout(()=>{cv.style.transition='none';shown=true},1300)}
+ if(!shown&&!OA.fading){OA.fading=1;requestAnimationFrame(()=>{cv.classList.add('on');document.documentElement.classList.add('gl-ready')});setTimeout(()=>{cv.style.transition='none';shown=true},1300)}
 }
 requestAnimationFrame(frame);
 }
