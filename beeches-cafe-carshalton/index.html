@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beeches Cafe · Carshalton Beeches</title>
+<meta name="description" content="Beeches Cafe on Banstead Road, Carshalton Beeches. Full English breakfasts, eggs Benedict, toasties, jacket potatoes and proper lunches, open seven days from 6:30am.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#4b5159;--slate-d:#33383e;--slate-l:#e9eaec;--red:#d4574d;--red-d:#b8443b;--cream:#fbf8f3;--ink:#1d2024;--mute:#646a72;--oak:#a87a4f;--line:#dcd8d1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{width:min(1180px,100% - 2*max(5vw,20px));margin-inline:auto}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+/* timber-frame band borrowed from the mock-Tudor building above the cafe */
+.tudor{height:30px;background:#f4f1ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E%3Cg fill='%231d2024'%3E%3Crect width='7' height='30'/%3E%3Crect x='60' width='7' height='30'/%3E%3Cpath d='M7 0h6l47 30h-6zM67 30h6l47-30h-6z'/%3E%3C/g%3E%3C/svg%3E") repeat-x;border-block:5px solid #1d2024}
+/* header: the slate fascia with the red lettering */
+header{position:sticky;top:0;z-index:20;background:var(--slate);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{font-family:'Zilla Slab',serif;font-weight:700;font-size:clamp(22px,3vw,28px);letter-spacing:.06em;color:var(--red);text-decoration:none;text-shadow:0 0 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff}
+nav.links{display:flex;gap:26px;font-weight:600;font-size:15px}
+nav.links a{color:#fff;text-decoration:none;opacity:.85}nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:var(--red-d)}
+.b-slate{background:var(--slate);color:#fff}.b-slate:hover{background:var(--slate-d)}
+.b-line{border-color:currentColor}
+.bar .btn{min-height:42px;padding:0 16px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(78vh,720px)}
+.hero .copy{background:var(--slate);color:#fff;padding:clamp(36px,6vw,80px) max(5vw,20px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(46px,7vw,92px);color:#fff}
+.hero h1 span{color:var(--red)}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);max-width:34ch;margin:20px 0 28px;color:#e6e8eb}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas .b-line{color:#fff}
+.hero .open{margin-top:26px;font-weight:600;color:#fff;display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#7ccf8a;box-shadow:0 0 0 4px rgba(124,207,138,.25)}
+.dot.closed{background:#c9ccd1;box-shadow:none}
+.hero .pic{position:relative;background:#222}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+/* fact strip */
+.facts{background:#fff;border-bottom:1px solid var(--line)}
+.facts .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:22px 18px;border-left:1px solid var(--line)}.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font-family:'Zilla Slab',serif;font-size:28px;line-height:1.1;color:var(--slate-d)}
+.facts b em{font-style:normal;color:var(--red)}
+.facts span{font-size:14px;color:var(--mute)}
+/* intro */
+.intro{padding:clamp(56px,8vw,110px) 0}
+.intro .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.intro h2{font-size:clamp(34px,4.4vw,54px);color:var(--slate-d)}
+.intro p{margin:18px 0 0;max-width:52ch}
+.intro .duo{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.intro .duo img{border-radius:8px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.intro .duo img:first-child{aspect-ratio:auto}
+/* menu */
+.menu{background:var(--slate-l);padding:clamp(56px,8vw,100px) 0}
+.menu h2{font-size:clamp(38px,5vw,62px);color:var(--slate-d)}
+.menu .sub{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.tabs{position:sticky;top:66px;z-index:10;background:var(--slate-l);display:flex;gap:8px;overflow-x:auto;padding:14px 0;margin:22px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--slate);color:#fff;border-color:var(--slate)}
+.tabs button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mgrid{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:start}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.it{padding:18px 0;border-bottom:1px solid #cfd2d6}
+.it h3{font-size:22px;color:var(--ink)}
+.it p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.it .tag{display:inline-block;margin-left:8px;font:700 11px/1 Figtree;letter-spacing:.04em;color:var(--red);vertical-align:middle;border:1px solid var(--red);border-radius:3px;padding:3px 5px}
+.mpic{position:sticky;top:150px}
+.mpic img{border-radius:8px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.mpic small{display:block;color:var(--mute);margin-top:8px;font-size:13px}
+.order{margin-top:28px;background:var(--red);color:#fff;border-radius:8px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.order p{margin:0;font-weight:600;font-size:18px}.order small{display:block;font-weight:400;opacity:.9;font-size:15px}
+.order .btn{background:#fff;color:var(--red-d)}
+/* photo strip */
+.strip{padding:clamp(48px,7vw,90px) 0 0}
+.strip h2{font-size:clamp(32px,4vw,48px);color:var(--slate-d)}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px max(5vw,20px) 8px;scrollbar-width:thin}
+.reel figure{flex:none;scroll-snap-align:start;margin:0;width:clamp(220px,26vw,320px)}
+.reel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.reel figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.reelnav{display:flex;gap:8px}
+.reelnav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;background:#fff}
+.reelnav button:focus-visible{outline:3px solid var(--red)}
+.strip .head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+/* reviews */
+.reviews{padding:clamp(56px,8vw,100px) 0}
+.reviews .top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:34px}
+.score{font-family:'Zilla Slab',serif;font-size:clamp(80px,11vw,132px);line-height:.9;color:var(--red)}
+.score small{display:block;font-family:Figtree;font-size:16px;color:var(--mute);margin-top:6px}
+.reviews h2{font-size:clamp(32px,4vw,48px);color:var(--slate-d)}
+.reviews .top p{margin:10px 0 0;color:var(--mute)}
+.qs{columns:3 300px;column-gap:20px}
+.q{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+.q p{margin:0 0 12px}
+.q cite{font-style:normal;font-weight:700;font-size:15px}
+.q cite span{font-weight:400;color:var(--mute)}
+.q .st{color:var(--red);letter-spacing:2px;font-size:14px;margin-bottom:8px}
+.q.big{background:var(--slate);color:#fff;border-color:var(--slate)}
+.q.big p{font-family:'Zilla Slab',serif;font-size:24px;line-height:1.25}
+.q.big cite span{color:#c8ccd2}
+/* visit */
+.visit{background:var(--slate-d);color:#fff}
+.visit .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);padding:clamp(56px,8vw,100px) 0;align-items:center}
+.visit h2{font-size:clamp(38px,5vw,62px)}
+.visit .addr{font-size:20px;margin:16px 0 22px}
+table.hrs{border-collapse:collapse;width:100%;max-width:420px;font-size:16px}
+.hrs td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.hrs td:last-child{text-align:right}
+.hrs tr.today td{color:var(--red);font-weight:700}
+.visit .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.visit .ctas .b-line{color:#fff}
+.visit .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:14px}
+.visit .badges span{border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:6px 10px}
+.visit img{border-radius:8px;width:100%;aspect-ratio:4/3;object-fit:cover}
+footer{background:#1d2024;color:#9aa0a8;font-size:14px;padding:26px 0 110px;text-align:center}
+footer a{color:#fff}
+.mbar{display:none}
+@media(max-width:900px){
+ nav.links{display:none}
+ .hero{grid-template-columns:1fr}.hero .pic{order:-1;height:52vh;min-height:300px}
+ .facts .w{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div{border-top:1px solid var(--line)}.facts div:nth-child(-n+2){border-top:0}
+ .intro .w,.visit .w,.mgrid{grid-template-columns:1fr}
+ .mpic{display:none}
+ .items{grid-template-columns:1fr}
+ .reviews .top{grid-template-columns:1fr}
+ .tabs{top:66px}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--slate)}
+ .mbar a{min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:#fff;text-decoration:none}
+ .mbar a:first-child{background:var(--red)}
+ .bar .btn{display:none}
+}
+@media(max-width:480px){.facts b{font-size:23px}.facts div{padding:16px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="tudor" aria-hidden="true"></div>
+<header>
+  <div class="w bar">
+    <a class="logo" href="#top">BEECHES CAFE</a>
+    <nav class="links"><a href="#menu">Menu</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
+    <a class="btn b-red" href="tel:02087701948">Call 020 8770 1948</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="copy">
+    <h1>Breakfast on <span>Banstead Road.</span></h1>
+    <p class="lead">Cooked fresh, the way you like it, seven days a week. Full Englishes, eggs Benedict, toasties and proper lunches in Carshalton Beeches from 6:30 every morning.</p>
+    <div class="ctas">
+      <a class="btn b-red" href="tel:02087701948">Call to order</a>
+      <a class="btn b-line" href="#menu">See the menu</a>
+    </div>
+    <div class="open"><i class="dot" id="dot"></i><span id="openTxt">Open 7 days a week</span></div>
+  </div>
+  <div class="pic"><img src="img/shopfront.webp" alt="The Beeches Cafe shopfront on Banstead Road, with its grey fascia and red lettering under the black and white Tudor building" fetchpriority="high"></div>
+</section>
+
+<section class="facts">
+  <div class="w">
+    <div><b><em>4.7</em> ★</b><span>from 368 Google reviews</span></div>
+    <div><b>6:30am</b><span>open Monday to Saturday</span></div>
+    <div><b>5 <em>/</em> 5</b><span>food hygiene rating</span></div>
+    <div><b>Free</b><span>Wi-Fi for customers</span></div>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="w">
+    <div>
+      <h2>Your local, done properly.</h2>
+      <p>Beeches Cafe has been feeding Carshalton Beeches for years: early starts before work, families at the weekend and regulars who come back for the same toastie every time. Everything is cooked to order, portions are generous and the prices are fair.</p>
+      <p>Sit inside, grab a table out front, or ring ahead and collect.</p>
+    </div>
+    <div class="duo">
+      <img src="img/english.webp" alt="A full English breakfast with bacon, egg, sausage, mushrooms, tomatoes, beans and bubble" loading="lazy">
+      <img src="img/benedict.webp" alt="Eggs Benedict with smoked salmon and chives" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="w">
+    <h2>The menu</h2>
+    <p class="sub">The dishes our regulars keep coming back for. Prices are on the menu in the cafe, and the full menu changes now and then, so give us a ring if you want to check something.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="mgrid">
+      <div class="items" id="items"></div>
+      <div class="mpic"><img id="mimg" src="img/english.webp" alt=""><small id="mcap"></small></div>
+    </div>
+    <div class="order">
+      <p>Phone orders welcome<small>Collection only. Ring ahead and it'll be ready when you get here.</small></p>
+      <a class="btn" href="tel:02087701948">020 8770 1948</a>
+    </div>
+  </div>
+</section>
+
+<section class="strip" id="photos">
+  <div class="w head">
+    <h2>Straight from the kitchen</h2>
+    <div class="reelnav"><button id="prev" aria-label="Previous photos">‹</button><button id="next" aria-label="Next photos">›</button></div>
+  </div>
+  <div class="reel" id="reel">
+    <figure><img src="img/english.webp" alt="Full English breakfast" loading="lazy"><figcaption>The full English</figcaption></figure>
+    <figure><img src="img/coffee.webp" alt="A cappuccino dusted with chocolate" loading="lazy"><figcaption>Cappuccino</figcaption></figure>
+    <figure><img src="img/salmon.webp" alt="Smoked salmon and scrambled egg with rocket, and a plate of chips, beans and omelette" loading="lazy"><figcaption>Salmon and scrambled egg</figcaption></figure>
+    <figure><img src="img/hamegg.webp" alt="Ham, fried eggs and bubble and squeak" loading="lazy"><figcaption>Ham, egg and bubble</figcaption></figure>
+    <figure><img src="img/spag.webp" alt="Spaghetti bolognese with grated cheese" loading="lazy"><figcaption>Spaghetti bolognese</figcaption></figure>
+    <figure><img src="img/toastie.webp" alt="A toasted sandwich cut in half" loading="lazy"><figcaption>The famous toasties</figcaption></figure>
+    <figure><img src="img/burger.webp" alt="Burger and chips" loading="lazy"><figcaption>Burger and chips</figcaption></figure>
+    <figure><img src="img/crumble.webp" alt="Apple crumble with ice cream" loading="lazy"><figcaption>Apple crumble</figcaption></figure>
+    <figure><img src="img/inside.webp" alt="Inside Beeches Cafe, with wooden tables and the counter" loading="lazy"><figcaption>Inside the cafe</figcaption></figure>
+    <figure><img src="img/juice.webp" alt="Two glasses of fresh orange juice" loading="lazy"><figcaption>Fresh orange juice</figcaption></figure>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="w">
+    <div class="top">
+      <div class="score">4.7<small>368 Google reviews</small></div>
+      <div><h2>What the regulars say</h2><p>A few words from real Google reviews.</p></div>
+    </div>
+    <div class="qs">
+      <blockquote class="q big"><div class="st">★★★★★</div><p>“The food is always cooked fresh and to exactly how you like it, the staff are a pleasure to deal with and extremely polite and it is always clean and tidy.”</p><cite>Turks Travels <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Dropped by this little cafe to have breakfast. Surprisingly tasty food! Coffee is rich and food is delicious. Highly recommend! Staff very friendly.”</p><cite>OO Lee <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Still THE BEST toasted sandwiches around!”</p><cite>Suzanne Roux <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“The eggs benedict or the salmon and scrambled egg with rocket salad are both excellent.”</p><cite>Barry Cronin <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“10/10, highly recommend! Serving set breakfasts, jacket potatoes, burgers, pies, full lunches and dinners. This is the spot of choice.”</p><cite>Rob O'Sullivan <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Service with a smile, very polite staff. Got myself an oat milk latte, just what I need at 7am to help me start the day.”</p><cite>Bugsy Malone <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“The best cafe I’ve been to in a while! Food was amazing and great prices for generous portions.”</p><cite>Harriet <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Visited early in the morning before 8am, the service was swift. I’d highly recommend any of the set breakfasts as they come with a drink and two slices of toast.”</p><cite>David Klein <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Great staff and the food is fantastic. Plenty of choice.”</p><cite>Ray Turner <span>· Google</span></cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="w">
+    <div>
+      <h2>Come and see us</h2>
+      <p class="addr">50 Banstead Road<br>Carshalton Beeches, SM5 3NW</p>
+      <table class="hrs" id="hrs"><tbody></tbody></table>
+      <div class="ctas">
+        <a class="btn b-red" href="tel:02087701948">Call 020 8770 1948</a>
+        <a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=Beeches+Cafe+50+Banstead+Road+Carshalton+SM5+3NW">Get directions</a>
+      </div>
+      <div class="badges"><span>Dine in</span><span>Takeaway</span><span>Phone orders for collection</span><span>Free Wi-Fi</span><span>Hygiene rating 5</span></div>
+    </div>
+    <img src="img/terrace.webp" alt="Customers sitting at tables outside Beeches Cafe" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>Beeches Cafe · 50 Banstead Road, Carshalton Beeches SM5 3NW · 020 8770 1948<br>Website preview by <a href="https://sitepilots.co.uk">SitePilots</a></footer>
+<nav class="mbar" aria-label="Quick actions"><a href="tel:02087701948">Call</a><a href="https://www.google.com/maps/search/?api=1&query=Beeches+Cafe+50+Banstead+Road+Carshalton+SM5+3NW">Directions</a></nav>
+
+<script>
+{
+const M=[
+ {k:'Breakfast',img:'english',cap:'The full English',items:[
+  ['Full English','Bacon, egg, sausage, mushrooms, grilled tomatoes, beans and toast. Cooked how you like it.','Favourite'],
+  ['Set breakfasts','A choice of set plates, each with a hot drink and two slices of toast.'],
+  ['Eggs Benedict','Poached eggs and hollandaise on a toasted muffin.'],
+  ['Eggs Royale','With smoked salmon instead of ham, finished with chives.'],
+  ['Smoked salmon and scrambled egg','Served with a rocket salad.'],
+  ['Ham, egg and bubble','Thick-cut ham, fried eggs and bubble and squeak.'],
+  ['Omelettes','Made to order, with chips, salad or toast.'],
+  ['Beans or eggs on toast','Simple and done right.']]},
+ {k:'Lunch & dinner',img:'spag',cap:'Spaghetti bolognese',items:[
+  ['Jacket potatoes','With your choice of fillings.'],
+  ['Burger and chips','A proper burger in a toasted sesame bun.'],
+  ['Spaghetti bolognese','Finished with grated cheese.'],
+  ['Lasagne','Served with salad or chips.'],
+  ['Steak and chips','With salad.'],
+  ['Pies','Hot and filling, with all the trimmings.'],
+  ['Salad plates','Ham, cheese, coleslaw, beetroot and fresh salad.']]},
+ {k:'Sandwiches & toasties',img:'toastie',cap:'A Beeches toastie',items:[
+  ['Bacon and cheese toastie','The regulars’ favourite.','Favourite'],
+  ['Toasted sandwiches','Any filling you like, toasted to order.'],
+  ['Cold sandwiches','Tuna, ham, cheese, salad and more.'],
+  ['Bacon or sausage sandwich','On white or brown.']]},
+ {k:'Sweet things',img:'crumble',cap:'Apple crumble with ice cream',items:[
+  ['Apple crumble','With custard or ice cream.'],
+  ['Cakes','Ask what’s on the counter today.']]},
+ {k:'Drinks',img:'coffee',cap:'Cappuccino',items:[
+  ['Coffees','Latte, cappuccino, flat white and more. Oat milk available.'],
+  ['Tea','A proper builder’s brew.'],
+  ['Fresh orange juice',''],
+  ['Cold drinks','Cans and bottled water.']]}];
+const tabs=document.getElementById('tabs'),items=document.getElementById('items'),mimg=document.getElementById('mimg'),mcap=document.getElementById('mcap');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function show(i){
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+ items.innerHTML=M[i].items.map(([n,d,t])=>`<div class="it"><h3>${esc(n)}${t?`<span class="tag">${t}</span>`:''}</h3>${d?`<p>${esc(d)}</p>`:''}</div>`).join('');
+ mimg.src='img/'+M[i].img+'.webp';mimg.alt=M[i].cap;mcap.textContent=M[i].cap}
+tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="tab${i}">${m.k}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tabs.children].indexOf(b))});
+show(0);
+// hours
+const H=[['Sunday',7.5,15.5],['Monday',6.5,16],['Tuesday',6.5,16],['Wednesday',6.5,16],['Thursday',6.5,16],['Friday',6.5,16],['Saturday',6.5,16]];
+const f=h=>{const H_=Math.floor(h),m=Math.round((h-H_)*60);return (((H_+11)%12)+1)+(m?':'+String(m).padStart(2,'0'):'')+(H_>=12?'pm':'am')};
+const now=new Date(),d=now.getDay(),t=now.getHours()+now.getMinutes()/60;
+document.querySelector('#hrs tbody').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${H[i][0]}</td><td>${f(H[i][1])} – ${f(H[i][2])}</td></tr>`).join('');
+const open=t>=H[d][1]&&t<H[d][2];
+document.getElementById('dot').classList.toggle('closed',!open);
+document.getElementById('openTxt').textContent=open?'Open now · until '+f(H[d][2]):'Closed now · open '+(t<H[d][1]?'today':'tomorrow')+' from '+f(H[t<H[d][1]?d:(d+1)%7][1]);
+// reel
+const reel=document.getElementById('reel'),step=()=>reel.querySelector('figure').offsetWidth+12;
+document.getElementById('prev').onclick=()=>reel.scrollBy({left:-step()*2,behavior:'smooth'});
+document.getElementById('next').onclick=()=>reel.scrollBy({left:step()*2,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
