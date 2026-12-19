@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Siena's Italian Restaurant · Dinnington</title>
+<meta name="description" content="Siena's, the Italian restaurant on Main Road, Dinnington. Fresh pasta, thin-base pizzas, seafood, Sunday lunch and homemade desserts. Book a table on 0191 429 3814.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Caveat+Brush&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e2738;--navy-2:#2a3449;--cream:#faf6ef;--stone:#e9e1d3;--ink:#1b1f27;--mute:#666b73;--green:#2f7a3d;--red:#c23a2b;--oak:#a8743f;--line:#dcd3c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.w{width:min(1180px,100% - 2*max(5vw,20px));margin-inline:auto}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+.brush{font-family:'Caveat Brush',cursive;color:var(--green);font-weight:400}
+.rule{display:flex;align-items:center;gap:18px}
+.rule::before,.rule::after{content:"";flex:1;height:2px;background:var(--red)}
+/* tricolour flourish from the sign */
+.flag{display:inline-flex;align-items:center;gap:8px}
+.flag::before,.flag::after{content:"";width:34px;height:3px;border-radius:2px}
+.flag::before{background:#3aa45a}.flag::after{background:#d9473a}
+.flag i{width:8px;height:8px;border:2px solid currentColor;transform:rotate(45deg)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo b{font-family:'Playfair Display',serif;font-size:30px;letter-spacing:.01em}
+.logo small{font-size:11px;letter-spacing:.16em;line-height:1.3;color:#cfd5df}
+nav.links{display:flex;gap:28px;font-weight:500;font-size:15px}
+nav.links a{text-decoration:none;opacity:.85}nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:#a8301f}
+.b-green{background:var(--green);color:#fff}.b-green:hover{background:#25652f}
+.b-line{border-color:currentColor;background:none}
+.bar .btn{min-height:42px;padding:0 18px}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.15fr;min-height:min(80vh,720px);background:var(--navy);color:#fff}
+.hero .copy{padding:clamp(36px,6vw,80px) max(5vw,20px);display:flex;flex-direction:column;justify-content:center}
+.hero .pic{position:relative}
+.hero .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero .flag{color:#fff;margin-bottom:16px}
+.hero h1{font-size:clamp(40px,5.4vw,76px);max-width:12ch}
+.hero p{font-size:clamp(18px,1.6vw,20px);max-width:42ch;margin:18px 0 28px;color:#dfe4ec}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .new{align-self:flex-start;background:var(--green);font-weight:600;font-size:14px;padding:6px 12px;border-radius:3px;margin-bottom:18px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .pic{order:-1;height:48vh;min-height:280px}}
+/* strip */
+.strip{background:var(--navy-2);color:#fff}
+.strip .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip div{padding:22px 18px;border-left:1px solid rgba(255,255,255,.12)}.strip div:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:'Playfair Display',serif;font-size:26px}
+.strip span{font-size:14px;color:#c8cfda}
+/* story */
+.story{padding:clamp(60px,9vw,120px) 0}
+.story .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.story .brush{font-size:clamp(34px,4vw,46px);display:block;margin-bottom:4px}
+.story h2{font-size:clamp(34px,4.4vw,54px);color:var(--navy)}
+.story p{margin:18px 0 0;max-width:50ch}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.mosaic img:first-child{grid-row:span 2;aspect-ratio:3/4.2}
+.mosaic img:not(:first-child){aspect-ratio:1}
+/* menu */
+.menu{background:#fff;padding:clamp(60px,9vw,110px) 0;border-block:1px solid var(--line)}
+.menu .head{text-align:center;max-width:640px;margin:0 auto}
+.menu .head .flag{color:var(--navy)}
+.menu h2{font-size:clamp(40px,5.4vw,66px);color:var(--navy);margin-top:8px}
+.menu .head p{color:var(--mute);margin:12px 0 0}
+.tabs{position:sticky;top:72px;z-index:10;background:#fff;display:flex;justify-content:center;gap:6px;overflow-x:auto;padding:16px 0;margin:26px 0 10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--navy);border-color:var(--red)}
+.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sec{max-width:920px;margin:30px auto 0}
+.sec h3.brush{font-size:clamp(40px,5vw,56px);text-align:center}
+.sec .rule{margin:6px 0 4px}
+.sec .note{text-align:center;color:var(--mute);margin:0 0 18px;font-size:15px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.it{padding:14px 0;border-bottom:1px dashed var(--line)}
+.it .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.it h4{margin:0;font-weight:600;font-size:16px;letter-spacing:.04em;text-transform:uppercase}
+.it h4 em{font-style:normal;color:var(--green);margin-left:4px}
+.it .p{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{margin:2px 0 0;color:var(--mute);font-size:15.5px}
+.more{max-width:920px;margin:36px auto 0;background:var(--stone);border-radius:4px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.more p{margin:0}.more b{color:var(--navy)}
+.allergy{max-width:920px;margin:16px auto 0;color:var(--mute);font-size:14px;text-align:center}
+/* gallery */
+.gal{padding:clamp(56px,8vw,100px) 0 0}
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.gal h2{font-size:clamp(32px,4vw,50px);color:var(--navy)}
+.gal .brush{font-size:34px;display:block}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(5vw,20px) 6px;scrollbar-width:thin}
+.reel img{flex:none;scroll-snap-align:start;width:clamp(230px,27vw,330px);aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.reelnav{display:flex;gap:8px}
+.reelnav button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;background:#fff;color:var(--navy)}
+.reelnav button:focus-visible{outline:2px solid var(--green)}
+/* reviews */
+.rev{padding:clamp(60px,9vw,110px) 0}
+.rev .top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:36px}
+.rev .score{font-family:'Playfair Display',serif;font-size:clamp(84px,11vw,136px);line-height:.9;color:var(--navy)}
+.rev .score small{display:block;font-family:Jost;font-size:16px;color:var(--mute);margin-top:14px;line-height:1.3}
+.rev h2{font-size:clamp(32px,4vw,50px);color:var(--navy)}
+.rev .top p{margin:10px 0 0;color:var(--mute)}
+.qs{columns:3 300px;column-gap:20px}
+.q{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px}
+.q p{margin:0 0 12px}.q .st{color:var(--red);letter-spacing:2px;font-size:14px;margin-bottom:8px}
+.q cite{font-style:normal;font-weight:600;font-size:15px}.q cite span{font-weight:400;color:var(--mute)}
+.q.big{background:var(--navy);color:#fff;border-color:var(--navy)}
+.q.big p{font-family:'Playfair Display',serif;font-size:23px;line-height:1.3}
+.q.big cite span{color:#c8cfda}
+/* book */
+.book{background:var(--navy);color:#fff;padding:clamp(60px,9vw,110px) 0}
+.book .w{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,6vw,80px);align-items:start}
+.book .brush{color:#7fc48c;font-size:40px;display:block}
+.book h2{font-size:clamp(38px,5vw,60px)}
+.book .addr{font-size:19px;margin:18px 0}
+table.hrs{border-collapse:collapse;width:100%;max-width:400px}
+.hrs td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}.hrs td:last-child{text-align:right}
+.hrs tr.today td{color:#ff9d8f;font-weight:600}
+.book .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.book .ctas .b-line{color:#fff}
+form{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(22px,3vw,32px)}
+form h3{font-size:28px;color:var(--navy)}
+form .sub{color:var(--mute);margin:6px 0 18px;font-size:15px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:600;font-size:14px}
+input,select{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:4px;font:16px Jost,sans-serif;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--green);border-color:var(--green)}
+.full{grid-column:1/-1}
+form .btn{width:100%;margin-top:18px}
+.ok{background:#eaf5ec;border:1px solid #b9dcc0;border-radius:4px;padding:14px 16px;margin-top:14px;color:#1f5a2a}
+footer{background:#141a26;color:#9aa2b0;text-align:center;font-size:14px;padding:28px 0 110px}
+footer a{color:#fff}
+.mbar{display:none}
+@media(max-width:900px){
+ nav.links,.bar .btn{display:none}
+ .strip .w{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div{border-top:1px solid rgba(255,255,255,.12)}.strip div:nth-child(-n+2){border-top:0}
+ .story .w,.book .w{grid-template-columns:1fr}
+ .items{grid-template-columns:1fr}
+ .rev .top{grid-template-columns:1fr}
+ .more{grid-template-columns:1fr}
+ .tabs{justify-content:flex-start}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--navy)}
+ .mbar a{min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;text-decoration:none}
+ .mbar a:first-child{background:var(--red)}
+}
+@media(max-width:480px){.fg{grid-template-columns:1fr}.strip b{font-size:22px}.strip div{padding:16px 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w bar">
+    <a class="logo" href="#top"><b>Siena's</b><small>ITALIAN<br>RESTAURANT</small></a>
+    <nav class="links"><a href="#menu">Menu</a><a href="#photos">Photos</a><a href="#reviews">Reviews</a><a href="#book">Book</a></nav>
+    <a class="btn b-red" href="#book">Book a table</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="copy">
+    <span class="new">Now open in Dinnington</span>
+    <span class="flag"><i></i></span>
+    <h1>Proper Italian, in the heart of the village.</h1>
+    <p>Fresh pasta, thin-base pizzas, seafood and Sunday lunch on Main Road, Dinnington. Big portions, warm plates and a warm welcome, seven days a week.</p>
+    <div class="ctas">
+      <a class="btn b-red" href="#book">Book a table</a>
+      <a class="btn b-line" href="#menu">See the menu</a>
+    </div>
+  </div>
+  <div class="pic"><img src="img/front.webp" alt="Siena's Italian Restaurant, a stone cottage on Main Road, Dinnington, with a navy sign above an oak porch" fetchpriority="high"></div>
+</section>
+
+<section class="strip">
+  <div class="w">
+    <div><b>5.0 ★</b><span>from 20 Google reviews</span></div>
+    <div><b>7 days</b><span>open from 12 noon</span></div>
+    <div><b>Sunday lunch</b><span>served every Sunday</span></div>
+    <div><b>Groups</b><span>plenty of tables, parties welcome</span></div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="w">
+    <div>
+      <span class="brush">Benvenuti</span>
+      <h2>A real taste of Italy on Main Road.</h2>
+      <p>Siena's opened in October 2026 in the old stone building on Main Road, and Dinnington has taken it to heart. Everything is cooked fresh, from homemade meatballs and pâté to thin, crisp pizzas and generous plates of seafood.</p>
+      <p>Come for a quick lunch, a long family dinner or Sunday lunch with everyone. There's a lunch menu, the full à la carte and plenty of specials on the board.</p>
+    </div>
+    <div class="mosaic">
+      <img src="img/prawns.webp" alt="King prawns and langoustines in a rich tomato sauce" loading="lazy">
+      <img src="img/pizza-seafood.webp" alt="A thin-base seafood pizza with mussels and prawns" loading="lazy">
+      <img src="img/tiramisu.webp" alt="Homemade tiramisu" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="w">
+    <div class="head">
+      <span class="flag"><i></i></span>
+      <h2>Il Menu</h2>
+      <p>From our à la carte. Ask about the lunch menu, Sunday lunch and today's specials.</p>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="sec"></div>
+    <div class="more"><p><b>Pizza, pasta, meat, fish and desserts</b> are on the menu in the restaurant too, along with a lunch menu and daily specials. Give us a ring and we'll tell you what's on.</p><a class="btn b-green" href="tel:01914293814">0191 429 3814</a></div>
+    <p class="allergy">(V) vegetarian. Our food may contain traces of nuts, dairy, gluten or other allergens. Please tell your server about any allergy when you order.</p>
+  </div>
+</section>
+
+<section class="gal" id="photos">
+  <div class="w head">
+    <div><span class="brush">Dalla cucina</span><h2>From our kitchen</h2></div>
+    <div class="reelnav"><button id="prev" aria-label="Previous photos">‹</button><button id="next" aria-label="Next photos">›</button></div>
+  </div>
+  <div class="reel" id="reel">
+    <img src="img/antipasto.webp" alt="Antipasto sharing platter with cured meats, melon and salmon" loading="lazy">
+    <img src="img/pizza.webp" alt="Pepperoni pizza" loading="lazy">
+    <img src="img/gnocchi.webp" alt="Gnocchi in tomato sauce with fresh herbs" loading="lazy">
+    <img src="img/beef.webp" alt="Slow-cooked beef in a red wine sauce" loading="lazy">
+    <img src="img/mussels.webp" alt="Mussels and ravioli in tomato sauce" loading="lazy">
+    <img src="img/fish.webp" alt="Pan-fried fish fillet with lemon butter" loading="lazy">
+    <img src="img/chicken.webp" alt="Chicken in a creamy mushroom sauce" loading="lazy">
+    <img src="img/calzone.webp" alt="Calzone with tomato sauce" loading="lazy">
+    <img src="img/roast.webp" alt="Sunday roast with Yorkshire pudding and gravy" loading="lazy">
+    <img src="img/oysters.webp" alt="Fresh oysters with lemon" loading="lazy">
+    <img src="img/desserts.webp" alt="Panna cotta and other desserts" loading="lazy">
+    <img src="img/table.webp" alt="A table set at Siena's with a seafood platter and wine" loading="lazy">
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="w">
+    <div class="top">
+      <div class="score">5.0<small>20 Google reviews</small></div>
+      <div><h2>What Dinnington is saying</h2><p>Every review so far is five stars. A few in full:</p></div>
+    </div>
+    <div class="qs">
+      <blockquote class="q big"><div class="st">★★★★★</div><p>“I couldn’t recommend this restaurant enough. Not only is the food absolutely delicious and a real taste of Italy, but the service was exceptional!”</p><cite>Myla Peacock <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Excellent all round, 16 of us had lunch today, food was excellent, we were made most welcome, given excellent service in a lovely setting. We will be back.”</p><cite>Joyce Gray <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Great food, great service and a great addition to the village. Desserts were phenomenal too!”</p><cite>Cameron Burnside <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Visited on their second day of opening. The food was perfection, freshly cooked, lots of taste and presented beautifully.”</p><cite>Ruth Todd <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Very friendly staff. Really good menu and plenty of specials in addition. Everything we had was full of flavour.”</p><cite>Christopher Maxwell <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Food was delicious both times we have been, Sunday lunch and from the regular menu. Very friendly staff too and plenty of tables here!”</p><cite>Cody Varey <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Group of 8 friends, some had the lunch menu which was very reasonably priced, others off the regular menu. Excellent service with friendly staff.”</p><cite>Lesley Adamson <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“The food was delicious and they were huge portions at a reasonable price, the staff were very friendly and it was a lovely atmosphere.”</p><cite>Kirsty McGuire <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Fabulous food, great atmosphere and very friendly staff. We'll definitely be back and will recommend to friends and family.”</p><cite>Carol Storey <span>· Google</span></cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="w">
+    <div>
+      <span class="brush">Prenota</span>
+      <h2>Book your table</h2>
+      <p class="addr">Siena's Italian Restaurant<br>Main Road, Dinnington<br>Newcastle upon Tyne NE13 7JS</p>
+      <table class="hrs" id="hrs"><tbody></tbody></table>
+      <div class="ctas">
+        <a class="btn b-red" href="tel:01914293814">Call 0191 429 3814</a>
+        <a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=Siena%27s+Restaurant+Main+Road+Dinnington+NE13+7JS">Directions</a>
+      </div>
+    </div>
+    <form id="bf" novalidate>
+      <h3>Request a table</h3>
+      <p class="sub">Send us your details and we'll confirm by phone. For tonight, it's quickest to call.</p>
+      <div class="fg">
+        <label class="full">Name<input id="bname" required autocomplete="name"></label>
+        <label>Phone<input id="bphone" type="tel" required autocomplete="tel"></label>
+        <label>Guests<select id="bguests"></select></label>
+        <label>Date<input id="bdate" type="date" required></label>
+        <label>Time<select id="btime"></select></label>
+      </div>
+      <button class="btn b-red" type="submit">Request table</button>
+      <div id="bok" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>Siena's Italian Restaurant · Main Road, Dinnington NE13 7JS · 0191 429 3814 · <a href="https://www.facebook.com/p/Sienas-Restaurant-Dinnington-61594816055526/">Facebook</a><br>Website preview by <a href="https://sitepilots.co.uk">SitePilots</a></footer>
+<nav class="mbar" aria-label="Quick actions"><a href="tel:01914293814">Call to book</a><a href="#menu">Menu</a></nav>
+
+<script>
+{
+const M=[
+ {k:'Cold starters',items:[
+  ['Antipasto for 2 to share','29.95','A selection of cured meats and Italian delicatessens'],
+  ['Pâté della casa','8.95','Homemade chicken liver pâté with toasted bread'],
+  ['Italian bruschetta','7.95','Diced tomato, garlic and basil on toasted bread',1],
+  ['Smoked salmon & baby prawns','9.95','Served with Marie Rose sauce'],
+  ['Caprese salad','8.95','Mozzarella and tomato salad with a basil dressing',1],
+  ["Cocktail di' gamberetti",'9.95','Baby prawns served in Marie Rose sauce'],
+  ['Parma ham & melon','9.95','']]},
+ {k:'Hot starters',items:[
+  ['Golden potato skins','6.95','Deep fried crispy potato skins served with garlic dip',1],
+  ['Fresh mussels','10.95','Garlic, fresh chilli and tomato sauce'],
+  ['Minestrone soup','7.95','',1],
+  ['Mussels marinara','10.95','Onions, white wine and fresh cream'],
+  ['Garlic mushrooms','7.95','Garlic and white wine sauce, toasted bread',1],
+  ['Calamari fritti','9.95','Fresh crispy squid with homemade tartare sauce'],
+  ['Black pudding','7.95','In peppercorn sauce'],
+  ['Polpettoni','10.95','Homemade meatballs in a tomato, chilli and basil sauce with bread'],
+  ["Parmiggiana di' melenzane",'8.95','Baked aubergine with tomato, basil and Grana Padano cheese',1],
+  ["Gamberoni al' aglio",'12.95','King prawns in garlic and white wine sauce'],
+  ['Goats cheese bruschetta','8.95','Served with caramelised onions',1]]},
+ {k:'Garlic breads',items:[
+  ['Plain','7.95','',1],['Tomato','8.95','',1],['Cheese','8.95','',1],['Cheese & tomato','10.95','',1]]},
+ {k:'Chicken',note:'All include a choice of seasonal veg or chips',items:[
+  ['Pollo limone','17.95','White wine and fresh lemon sauce'],
+  ['Pollo dolcelatte','18.95','Blue cheese and cream brandy sauce'],
+  ['Pollo Diane','18.95','Mushrooms, onions, French mustard, wine demi-glace and cream sauce'],
+  ["Pollo al' pepe nero",'18.95','Green peppercorns demi-glace, French mustard, red wine brandy and cream'],
+  ['Pollo alla crema','18.95','Mushrooms and onions in a cream sauce'],
+  ['Pollo piccante','19.95','Spicy chorizo sausage, tiger prawns, fresh chilli, garlic, white wine and Napoli sauce'],
+  ['Pollo dello chef','18.95','Onions, dijon mustard, asparagus, brandy and cream'],
+  ['Pollo Valdostana','19.95','Breadcrumbed chicken topped with tomato, mozzarella and asparagus'],
+  ["Pollo di' aristocratico",'19.95','Tiger prawns, dijon mustard, tomato, vodka, baby prawns and cream'],
+  ['Pollo alla griglia','21.95','Chargrilled chicken breast and king prawns in a Mediterranean dressing']]}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=document.getElementById('tabs'),sec=document.getElementById('sec');
+tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="t${i}">${m.k}</button>`).join('');
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));const m=M[i];
+ sec.innerHTML=`<div class="sec"><h3 class="brush">${m.k}</h3><div class="rule"></div>${m.note?`<p class="note">${m.note}</p>`:'<p class="note"></p>'}<div class="items">${m.items.map(([n,p,d,v])=>`<div class="it"><div class="row"><h4>${esc(n)}${v?'<em>(V)</em>':''}</h4><span class="p">£${p}</span></div>${d?`<p>${esc(d)}</p>`:''}</div>`).join('')}</div></div>`}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tabs.children].indexOf(b))});show(0);
+// hours
+const H=[['Sunday',12,20],['Monday',12,22],['Tuesday',12,22],['Wednesday',12,22],['Thursday',12,22],['Friday',12,22],['Saturday',12,22]];
+const f=h=>(((h+11)%12)+1)+(h>=12?'pm':'am');const d=new Date().getDay();
+document.querySelector('#hrs tbody').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${H[i][0]}</td><td>${f(H[i][1])} – ${f(H[i][2])}</td></tr>`).join('');
+// form
+const g=document.getElementById('bguests');for(let i=1;i<=20;i++)g.insertAdjacentHTML('beforeend',`<option${i===2?' selected':''}>${i}</option>`);
+const t=document.getElementById('btime');for(let m=12*60;m<=21*60;m+=30){const h=Math.floor(m/60),mm=m%60;t.insertAdjacentHTML('beforeend',`<option>${((h+11)%12)+1}:${String(mm).padStart(2,'0')}pm</option>`)}
+const dt=document.getElementById('bdate'),now=new Date();dt.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');dt.min=dt.value;
+document.getElementById('bf').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('bname').value.trim(),p=document.getElementById('bphone').value.trim(),ok=document.getElementById('bok');
+ ok.hidden=false;ok.className='ok';
+ if(!n||!p){ok.textContent='Please add your name and phone number so we can confirm.';return}
+ ok.textContent='Preview only: once this site is live, your request for '+g.value+' on '+dt.value+' at '+t.value+' will go straight to the restaurant, and we\'ll call you to confirm.'});
+// reel
+const reel=document.getElementById('reel'),st=()=>reel.querySelector('img').offsetWidth+12;
+document.getElementById('prev').onclick=()=>reel.scrollBy({left:-st()*2,behavior:'smooth'});
+document.getElementById('next').onclick=()=>reel.scrollBy({left:st()*2,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
