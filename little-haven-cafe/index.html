@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Haven · Café &amp; Coffee Bar · Willesden</title>
+<meta name="description" content="Little Haven Café &amp; Coffee Bar, 117 High Road, NW10. English and Asian breakfasts, croissants, toasties, matcha, iced lattes and home-cooked Indian food. Good food, good mood, good vibes.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Caveat:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f2ea;--paper-2:#ece6da;--ink:#2b2d2b;--char:#363936;--mute:#6c6f6a;--sage:#7d9278;--sage-d:#4f6b4d;--gold:#b99a5b;--blush:#f2d9de;--line:#ddd5c6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+.w{width:min(1160px,100% - 2*max(5vw,20px));margin-inline:auto}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;letter-spacing:.02em}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--sage-d)}
+.leaf{display:inline-block;width:22px;height:22px;vertical-align:-4px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b99a5b' stroke-width='1.4'%3E%3Cpath d='M4 20C10 14 14 10 20 4'/%3E%3Cpath d='M9 15c-3 0-5-2-5-5 3 0 5 2 5 5zM13 11c0-3 2-5 5-5 0 3-2 5-5 5zM12 12c-3-1-4-4-3-7 3 1 4 4 3 7z'/%3E%3C/svg%3E")}
+header{position:sticky;top:0;z-index:20;background:rgba(246,242,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px}
+.logo{text-decoration:none;line-height:1}
+.logo small{display:block;font-family:Marcellus;letter-spacing:.42em;font-size:11px;color:var(--mute)}
+.logo b{font-family:Marcellus;font-weight:400;font-size:28px;letter-spacing:.24em}
+nav.links{display:flex;gap:28px;font-weight:500;font-size:15px}
+nav.links a{text-decoration:none;color:var(--char)}nav.links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:1.5px solid transparent}
+.b-dark{background:var(--char);color:#fff}.b-dark:hover{background:#1f211f}
+.b-sage{background:var(--sage-d);color:#fff}.b-sage:hover{background:#3f573d}
+.b-line{border-color:var(--char);color:var(--char)}
+.bar .btn{min-height:42px;padding:0 18px}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(36px,6vw,80px) 0}
+.hero .kick{font-family:Marcellus;letter-spacing:.38em;font-size:13px;color:var(--mute);margin-bottom:12px}
+.hero h1{font-size:clamp(58px,9vw,120px);letter-spacing:.14em;line-height:.92}
+.hero h1 span{display:block;font-size:.36em;letter-spacing:.5em;margin-bottom:10px}
+.hero .tag{font-size:clamp(28px,3vw,38px);margin:14px 0 8px}
+.hero p{max-width:42ch;color:var(--mute);margin:0 0 26px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .open{margin-top:22px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#5aa867;box-shadow:0 0 0 4px rgba(90,168,103,.2)}.dot.off{background:#b8b8b0;box-shadow:none}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 10px 10px}
+.photo .ink{position:absolute;right:-14px;bottom:28px;background:var(--char);color:#fff;border-radius:6px;padding:14px 18px;max-width:230px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4)}
+.photo .ink b{font-family:Marcellus;font-weight:400;font-size:28px;display:block}
+.photo .ink span{font-size:14px;color:#d8dbd5}
+/* band */
+.band{background:var(--char);color:#eceee9}
+.band .w{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;padding:16px 0;font-family:Marcellus;letter-spacing:.18em;font-size:14px}
+.band i{color:var(--gold);font-style:normal}
+/* about */
+.about{padding:clamp(60px,9vw,110px) 0}
+.about .w{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.about .stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about .stack img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.about .stack img:nth-child(2){margin-top:40px}
+.about h2{font-size:clamp(34px,4.4vw,52px)}
+.about .hand{font-size:32px;display:block;margin-bottom:6px}
+.about p{margin:16px 0 0;max-width:50ch}
+.pill{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+/* menu */
+.menu{background:#fff;padding:clamp(60px,9vw,110px) 0;border-block:1px solid var(--line)}
+.menu .head{text-align:center}
+.menu h2{font-size:clamp(40px,5.4vw,64px);letter-spacing:.12em}
+.menu .head p{color:var(--mute);margin:10px auto 0;max-width:56ch}
+.tabs{position:sticky;top:70px;z-index:10;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:14px 0;margin:26px 0 6px;scrollbar-width:none;border-bottom:1px solid var(--line);justify-content:center}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{all:unset;cursor:pointer;white-space:nowrap;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--char);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--gold)}
+.mwrap{display:grid;grid-template-columns:1fr 320px;gap:44px;max-width:1040px;margin:26px auto 0;align-items:start}
+.sec h3{font-size:30px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.sec .note{color:var(--mute);margin:6px 0 10px;font-size:15px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.it .row{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.it h4{margin:0;font-weight:600;font-size:16.5px}
+.it .p{font-weight:600;color:var(--sage-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+.it p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.mpic{position:sticky;top:150px}
+.mpic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:160px 160px 8px 8px}
+.mpic .hand{font-size:26px;text-align:center;margin-top:8px;display:block}
+.board{max-width:1040px;margin:34px auto 0;background:var(--char);color:#fff;border-radius:10px;padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.board p{margin:0}.board b{font-family:Marcellus;font-weight:400;font-size:22px;letter-spacing:.06em}
+.board .btn{background:#fff;color:var(--char)}
+/* gallery */
+.gal{padding:clamp(56px,8vw,100px) 0 0}
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.gal h2{font-size:clamp(32px,4vw,48px)}
+.gal .hand{font-size:30px}
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(5vw,20px) 6px;scrollbar-width:thin}
+.reel figure{flex:none;scroll-snap-align:start;margin:0;width:clamp(220px,26vw,310px)}
+.reel img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.reel figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.nav2{display:flex;gap:8px}
+.nav2 button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;background:#fff}
+.nav2 button:focus-visible{outline:2px solid var(--gold)}
+/* reviews */
+.rev{padding:clamp(60px,9vw,110px) 0}
+.rev .top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center;margin-bottom:34px}
+.rev .score{font-family:Marcellus;font-size:clamp(84px,11vw,132px);line-height:.9;color:var(--sage-d)}
+.rev .score small{display:block;font-family:Figtree;font-size:15px;color:var(--mute);margin-top:12px}
+.rev h2{font-size:clamp(32px,4vw,48px)}
+.rev .top p{margin:10px 0 0;color:var(--mute)}
+.qs{columns:3 290px;column-gap:20px}
+.q{break-inside:avoid;margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.q p{margin:0 0 12px}.q .st{color:var(--gold);letter-spacing:2px;font-size:14px;margin-bottom:8px}
+.q cite{font-style:normal;font-weight:600;font-size:15px}.q cite span{font-weight:400;color:var(--mute)}
+.q.big{background:var(--blush);border-color:var(--blush)}
+.q.big p{font-family:Marcellus;font-size:23px;line-height:1.3}
+/* visit */
+.visit{background:var(--paper-2)}
+.visit .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);padding:clamp(60px,9vw,110px) 0;align-items:center}
+.visit h2{font-size:clamp(38px,5vw,60px)}
+.visit .addr{font-size:19px;margin:16px 0 20px}
+table.hrs{border-collapse:collapse;width:100%;max-width:400px}
+.hrs td{padding:9px 0;border-bottom:1px solid var(--line)}.hrs td:last-child{text-align:right}
+.hrs tr.today td{color:var(--sage-d);font-weight:700}
+.visit .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.visit .side img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.visit .side .hand{font-size:30px;text-align:center;margin-top:10px;display:block}
+footer{background:var(--char);color:#b9bdb6;text-align:center;font-size:14px;padding:28px 0 110px}
+footer a{color:#fff}
+.mbar{display:none}
+@media(max-width:900px){
+ nav.links,.bar .btn{display:none}
+ .hero,.about .w,.visit .w,.mwrap{grid-template-columns:1fr}
+ .photo{order:-1}.photo .ink{right:10px;bottom:14px;padding:10px 14px;max-width:180px}.photo .ink b{font-size:22px}.photo .ink span{font-size:12px}
+ .photo img{aspect-ratio:4/4.2;border-radius:160px 160px 10px 10px}
+ .mpic{display:none}.items{grid-template-columns:1fr}
+ .rev .top{grid-template-columns:1fr}.board{grid-template-columns:1fr}
+ .tabs{justify-content:flex-start}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:30;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--char)}
+ .mbar a{min-height:58px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;text-decoration:none}
+ .mbar a:first-child{background:var(--sage-d)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w bar">
+    <a class="logo" href="#top"><small>LITTLE</small><b>HAVEN</b></a>
+    <nav class="links"><a href="#menu">Menu</a><a href="#food">Photos</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
+    <a class="btn b-dark" href="tel:07856933531">Call 07856 933531</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="w hero">
+  <div>
+    <div class="kick">CAFÉ &amp; COFFEE BAR · NW10</div>
+    <h1><span>LITTLE</span>HAVEN</h1>
+    <div class="tag hand">good food. good mood. good vibes.</div>
+    <p>A little café on the High Road serving English and Asian breakfasts, fresh croissants, toasties, matcha and home-cooked Indian food. Made fresh daily and served with love.</p>
+    <div class="ctas"><a class="btn b-dark" href="#menu">See the menu</a><a class="btn b-line" href="tel:07856933531">Call to order</a></div>
+    <div class="open"><i class="dot" id="dot"></i><span id="openTxt">Open Monday to Saturday, 9am–5:30pm</span></div>
+  </div>
+  <div class="photo">
+    <img src="img/avo.webp" alt="Avocado toast, egg and salad by the window at Little Haven" fetchpriority="high">
+    <div class="ink"><b>5.0 ★</b><span>Every Google review so far is five stars</span></div>
+  </div>
+</section>
+
+<div class="band"><div class="w"><span>MADE FRESH DAILY</span><i>♡</i><span>SERVED WITH LOVE</span><i>♡</i><span>GOOD VIBES ALWAYS</span></div></div>
+
+<section class="about">
+  <div class="w">
+    <div class="stack">
+      <img src="img/english.webp" alt="English breakfast with eggs, sausage, beans, mushrooms, avocado and toast" loading="lazy">
+      <img src="img/curry.webp" alt="Mushroom coconut cream curry, Little Haven's best seller" loading="lazy">
+    </div>
+    <div>
+      <span class="hand">take a moment, you deserve it</span>
+      <h2>Your happy place on the High Road.</h2>
+      <p>Little Haven is a newly opened café between Harlesden and Willesden Green. Come in for a flat white and a croissant, a full English, or something from home: chicken tandoori, biryani and our best-selling mushroom coconut cream curry.</p>
+      <p>It's small, spotless and friendly, and everything is made to order. Eat in, take away, or order for delivery.</p>
+      <div class="pill"><span>Dine in</span><span>Takeaway</span><span>Delivery</span><span>Indian sweets to order</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="w">
+    <div class="head"><span class="leaf"></span><h2>THE MENU</h2><p>From our printed menu. Ask about today's specials, Indian dishes and pancake toppings.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="mwrap"><div id="sec"></div><div class="mpic"><img id="mimg" src="img/english.webp" alt=""><span class="hand" id="mcap"></span></div></div>
+    <div class="board"><p><b>Ring ahead and collect.</b><br>Call or WhatsApp and we'll have it ready.</p><a class="btn" href="tel:07856933531">07856 933531</a></div>
+  </div>
+</section>
+
+<section class="gal" id="food">
+  <div class="w head"><div><span class="hand">fresh from the kitchen</span><h2>Our food</h2></div><div class="nav2"><button id="prev" aria-label="Previous photos">‹</button><button id="next" aria-label="Next photos">›</button></div></div>
+  <div class="reel" id="reel">
+    <figure><img src="img/pancakes.webp" alt="Pancakes with berry compote" loading="lazy"><figcaption>Pancakes</figcaption></figure>
+    <figure><img src="img/jerk.webp" alt="Jerk chicken with piri fries, salad and toast" loading="lazy"><figcaption>Jerk chicken with piri fries</figcaption></figure>
+    <figure><img src="img/toastie.webp" alt="Toasted sandwich and hot chocolate" loading="lazy"><figcaption>Cheese grill sandwich</figcaption></figure>
+    <figure><img src="img/wings.webp" alt="Dynamite chicken wings" loading="lazy"><figcaption>Dynamite chicken wings</figcaption></figure>
+    <figure><img src="img/cup.webp" alt="A Little Haven coffee cup" loading="lazy"><figcaption>Coffee bar</figcaption></figure>
+    <figure><img src="img/grill.webp" alt="Grilled sandwich with salad and fries" loading="lazy"><figcaption>Grilled sandwich plate</figcaption></figure>
+    <figure><img src="img/eggs.webp" alt="Scrambled egg on toast with fries" loading="lazy"><figcaption>Eggs on toast</figcaption></figure>
+    <figure><img src="img/chai.webp" alt="Masala chai by the window" loading="lazy"><figcaption>Chai by the window</figcaption></figure>
+    <figure><img src="img/macwings.webp" alt="Mac and cheese with chicken" loading="lazy"><figcaption>Mac and cheese with chicken</figcaption></figure>
+  </div>
+</section>
+
+<section class="rev" id="reviews">
+  <div class="w">
+    <div class="top"><div class="score">5.0<small>19 Google reviews</small></div><div><h2>Kind words</h2><p>From our first few months on the High Road.</p></div></div>
+    <div class="qs">
+      <blockquote class="q big"><div class="st">★★★★★</div><p>“Such a lovely experience! Everything was delicious and beautifully presented. The grilled sandwiches were fresh, crispy and full of flavour.”</p><cite>Nishita Ka Patel <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Really nice cafe in Willesden. Friendly service, nice coffee and lovely croissants. Food menu is really varied and also very reasonable.”</p><cite>Alison Murchie <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Superb little newly opened cafe in the hood. Delicious food and cute vibes. We had the full English (very tastefully done), a chicken sandwich (awesome) and some masala chai.”</p><cite>Saikat Chatterjee <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“So clean and tidy, the staff were so welcoming, the food was amazing and my cappuccino was at perfect drinking temperature.”</p><cite>Danielle Eales <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Love the cafe and especially the food they serve. I love the chicken tandoori. Can’t wait to come back again.”</p><cite>Kumail Naqvi <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“This cafe is so cute and amazing, the owner is so lovely and accommodating, the food is really good and such a good price too.”</p><cite>Jasna X <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Made me a custom selection of western Indian sweets. Beautifully presented and tasted absolutely delicious!”</p><cite>Krupa Hirani <span>· Google</span></cite></blockquote>
+      <blockquote class="q"><div class="st">★★★★★</div><p>“Best food. Best service. Small place but worth a visit. Hygiene and cleanliness 100%.”</p><cite>Harpreet Singh <span>· Google</span></cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="w">
+    <div>
+      <h2>Come and say hello</h2>
+      <p class="addr">117 High Road<br>London NW10 2SL</p>
+      <table class="hrs" id="hrs"><tbody></tbody></table>
+      <div class="ctas"><a class="btn b-sage" href="tel:07856933531">Call 07856 933531</a><a class="btn b-line" href="https://www.google.com/maps/search/?api=1&query=Little+Haven+Cafe+117+High+Road+London+NW10+2SL">Directions</a></div>
+    </div>
+    <div class="side"><img src="img/chai.webp" alt="Masala chai and a snack at Little Haven" loading="lazy"><span class="hand">your happy place ♡</span></div>
+  </div>
+</section>
+</main>
+
+<footer>Little Haven Café &amp; Coffee Bar · 117 High Road, London NW10 2SL · 07856 933531<br>Website preview by <a href="https://sitepilots.co.uk">SitePilots</a></footer>
+<nav class="mbar" aria-label="Quick actions"><a href="tel:07856933531">Call to order</a><a href="#menu">Menu</a></nav>
+
+<script>
+{
+const M=[
+ {k:'Breakfast',img:'english',cap:'English breakfast',items:[['English Breakfast','6.99','A hearty plate with eggs and classic cooked breakfast favourites.'],['Asian Breakfast','6.99','A comforting Indian-inspired breakfast selection.'],['Protein Platter','7.95','A protein-focused plate built around eggs and other high-protein café favourites.'],['Egg & Avocado Sourdough','5.49','Toasted sourdough topped with creamy avocado and egg.'],['Avocado Smash','5.49','Smashed avocado on toasted sourdough with simple seasoning.'],['Pancakes','','Soft, fluffy pancakes served warm. Ask about today’s toppings.'],['Granola Chia Bowl','4.00','Granola, chia, yogurt and fresh fruits.']]},
+ {k:'Croissants & sandwiches',img:'toastie',cap:'Cheese grill sandwich',items:[['Spinach & Egg Croissant','4.25','Buttery croissant filled with egg and spinach.'],['Chicken Croissant','4.45','Seasoned chicken, salad leaves and creamy dressing.'],['Egg Croissant','3.95','Soft egg filling inside a warm buttery croissant.'],['Cheese Croissant','3.29','Flaky croissant with warm melted cheese.'],['Veg Club Sandwich','3.49','Triple-layer toast with lettuce, tomato, cucumber and creamy house spread, mild or spicy.'],['Chicken Mayo Sandwich','3.99','Tender chicken, creamy mayonnaise, crisp lettuce and fresh tomato.'],['Egg Sandwich','3.29','Traditional egg and veggies with seasoning.'],['Cheese Grill Sandwich','4.29','Golden toasted bread packed with melted cheese and light house seasoning.'],['Tuna Sandwich','4.45','Tuna mayonnaise with lettuce, cucumber and tomato on fresh bread.'],['Corn & Chicken Cheese Sandwich','4.45','Sweetcorn, seasoned chicken and melted cheese, toasted until golden.']]},
+ {k:'Lunch & salads',img:'jerk',cap:'Jerk chicken with piri fries',items:[['Creamy Parmesan Prawns','6.99','Juicy prawns in a creamy Parmesan sauce with fresh salad and golden fries.'],['Jerk Chicken Strips','6.99','Jerk-seasoned chicken strips with golden fries and a fresh side salad.'],['Dynamite Chicken Wings','4.00','Five wings, coated and crispy, in spicy dynamite sauce.'],['Prawn Fusilli Pasta','','Fusilli pasta with prawns in a creamy savoury sauce, finished with herbs.'],['Chicken Quinoa Salad','4.99','Seasoned chicken, quinoa, crisp vegetables and light house dressing.'],['Greek Salad with Quinoa','4.50','Quinoa, cucumber, tomato, olives, feta-style cheese and fresh herb dressing.'],['Peach & Berry Salad','4.49','Fresh peach and mixed berries, bright, refreshing and naturally sweet.']]},
+ {k:'Coffee bar',img:'cup',cap:'Little Haven coffee',items:[['Espresso','2.29',''],['Americano','2.99',''],['Cappuccino','3.00',''],['Café Latte','3.99',''],['Flat White','3.99',''],['Mocha','3.99',''],['Hot Chocolate','3.00',''],['Honey Latte','4.25','A Little Haven signature'],['Vanilla Cloud Latte','4.00','A Little Haven signature'],['Spanish Latte','4.49','A Little Haven signature']]},
+ {k:'Iced & matcha',img:'chai',cap:'Something to sip',items:[['Iced Latte','4.10',''],['Iced Vanilla Latte','4.25',''],['Iced Caramel Latte','3.99',''],['Iced Mocha','4.50',''],['Dirty Matcha','4.49',''],['Classic Matcha Latte','4.49',''],['Strawberry Matcha','4.49',''],['Coconut Cloud Matcha','4.49',''],['Spanish Matcha','4.95','']]}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tabs=document.getElementById('tabs'),sec=document.getElementById('sec'),mimg=document.getElementById('mimg'),mcap=document.getElementById('mcap');
+tabs.innerHTML=M.map((m,i)=>`<button role="tab" id="t${i}">${m.k}</button>`).join('');
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));const m=M[i];
+ sec.innerHTML=`<div class="sec"><h3><span class="leaf"></span>${m.k}</h3><div class="items">${m.items.map(([n,p,d])=>`<div class="it"><div class="row"><h4>${esc(n)}</h4>${p?`<span class="p">£${p}</span>`:''}</div>${d?`<p>${esc(d)}</p>`:''}</div>`).join('')}</div></div>`;
+ mimg.src='img/'+m.img+'.webp';mimg.alt=m.cap;mcap.textContent=m.cap.toLowerCase()}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...tabs.children].indexOf(b))});show(0);
+const H=[['Sunday',0,0],['Monday',9,17.5],['Tuesday',9,17.5],['Wednesday',9,17.5],['Thursday',9,17.5],['Friday',9,17.5],['Saturday',9,17.5]];
+const f=h=>{const H_=Math.floor(h),m=Math.round((h-H_)*60);return (((H_+11)%12)+1)+(m?':'+String(m).padStart(2,'0'):'')+(H_>=12?'pm':'am')};
+const n=new Date(),d=n.getDay(),t=n.getHours()+n.getMinutes()/60;
+document.querySelector('#hrs tbody').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?'today':''}"><td>${H[i][0]}</td><td>${H[i][1]?f(H[i][1])+' – '+f(H[i][2]):'Closed'}</td></tr>`).join('');
+const open=H[d][1]&&t>=H[d][1]&&t<H[d][2];document.getElementById('dot').classList.toggle('off',!open);
+if(open)document.getElementById('openTxt').textContent='Open now · until '+f(H[d][2]);
+const reel=document.getElementById('reel'),st=()=>reel.querySelector('figure').offsetWidth+12;
+document.getElementById('prev').onclick=()=>reel.scrollBy({left:-st()*2,behavior:'smooth'});
+document.getElementById('next').onclick=()=>reel.scrollBy({left:st()*2,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
