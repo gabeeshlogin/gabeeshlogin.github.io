@@ -1,499 +1,231 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Oud Amore</title>
-<meta name="claude:search" content="Black and gold website for Oud Amore, a perfume house with two eau de parfums, Temptation and After Dark. A 3D glass perfume bottle with moving liquid flies from the hero into a scent selector as you scroll, where you can switch scents and spin the bottle. Includes product photography, how to wear it and an enquiry section. Luxury fragrance landing page.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>Oud Amore | Temptation and After Dark eau de parfum</title>
 <meta name="description" content="Oud Amore eau de parfum. Temptation, fresh and citrus. After Dark, smoky oud. 100 ml bottles in black and gold gift boxes.">
-<meta name="theme-color" content="#070605">
-<link rel="preload" as="image" href="img/bottle.png" fetchpriority="high">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js" crossorigin>
+<meta name="theme-color" content="#060505">
+<meta property="og:title" content="Oud Amore">
+<meta property="og:description" content="Temptation, fresh and citrus. After Dark, smoky oud. Two eau de parfums, 100 ml.">
+<meta property="og:image" content="https://sitepilots.co.uk/oud-amore/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/monogram.png">
+<link rel="preload" as="image" href="img/bottle.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:wght@600&family=Hanken+Grotesk:wght@300;400;500&family=Italiana&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, hushed luxury
-   IDEA a perfume counter at night: one lit bottle you pick up and turn
-   PICTURE a real-time 3D glass bottle with moving liquid, flying from hero to the scent selector
-   COLOUR near-black ground, warm ivory ink, one gold
-   TYPE Bodoni Moda + Manrope
-   LAYOUT laptop: text left, bottle right; phone: bottle top half, text bottom half */
-:root{color-scheme:dark;--bg:#070605;--bg2:#0e0c09;--ink:#efe7d6;--mute:#a69c87;--gold:#c9a25a;--line:rgba(201,162,90,.26);--pad:max(5vw,18px,env(safe-area-inset-left,0px));--padr:max(5vw,18px,env(safe-area-inset-right,0px))}
+:root{color-scheme:dark;--bg:#060505;--ink:#f1e9da;--soft:#c3b8a4;--mute:#93897a;--gold:#d3a562;--line:rgba(211,165,98,.24);
+--l:max(4.4vw,20px,env(safe-area-inset-left,0px));--r:max(4.4vw,20px,env(safe-area-inset-right,0px));--e:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.04}
-#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
-#gl.on{opacity:1}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{color:var(--ink);font:300 17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{font:400 1em/1.05 Italiana,"Bodoni Moda",Georgia,serif;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5vw,4.8rem)}
+p{text-wrap:pretty}
+.w{padding-left:var(--l);padding-right:var(--r)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.gl-ready #gl{opacity:1}
 main,footer{position:relative;z-index:1}
-.w{padding-left:var(--pad);padding-right:var(--padr)}
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--padr) 14px var(--pad);transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(7,6,5,.92);border-color:var(--line)}
-nav .mk img{height:38px;width:auto}
-nav .ln{display:flex;gap:clamp(1.2rem,3vw,2.6rem)}
-nav .ln a{font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;opacity:.86;transition:color .3s,opacity .3s}
-nav .ln a:hover{color:var(--gold);opacity:1}
-/* buttons */
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 1.9rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;background:transparent;transition:background .35s,color .35s;white-space:nowrap}
-.btn:hover{background:var(--gold);color:#120d06}
-.ul{font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;padding-bottom:5px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:background-size .4s}
-.ul:hover{background-size:40% 1px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2.2rem}
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:radial-gradient(45% 55% at 70% 48%,rgba(201,162,90,.15),transparent 70%)}
-.hero .tx{align-self:end;padding-bottom:clamp(4rem,14vh,9rem);padding-top:7rem}
-.hero h1{font-size:clamp(2.7rem,5.6vw,5.4rem);max-width:10ch}
-.hero p{margin-top:1.6rem;max-width:30rem;color:#d4cab6;font-size:1.06rem}
-.stage{position:relative}
-.poster{position:absolute;left:50%;top:50%;height:76%;max-width:58%;width:auto;object-fit:contain;transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 3%,#000 97%,transparent);mask-composite:intersect;transition:opacity .7s ease;pointer-events:none}
-.gl-ready .poster{opacity:0}
-.fb{display:none}
-.no3d .hero .fb{display:none!important}
-.no3d .fb{display:block;position:absolute;inset:8% 6%;width:88%;height:84%;object-fit:contain;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-/* scent picker */
-.pick{position:relative;height:calc(100vh + 140vh);height:calc(100svh + 140vh)}
-.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);padding-top:84px}
-.pin .side{display:flex;flex-direction:column;justify-content:center;padding-bottom:3rem}
-.pin h2{font-size:clamp(1.9rem,3.4vw,3rem)}
-.tabs{display:flex;gap:2rem;margin:2rem 0 1.8rem;border-bottom:1px solid var(--line)}
-.tab{position:relative;background:none;border:0;color:var(--mute);font:400 1.25rem/1 "Bodoni Moda",Georgia,serif;padding:.9rem 0 1rem;cursor:pointer;transition:color .4s;-webkit-tap-highlight-color:transparent}
-.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1)}
-.tab[aria-pressed=true]{color:var(--ink)}
-.tab[aria-pressed=true]::after{transform:scaleX(1)}
-.det{transition:opacity .35s,transform .35s}
-.det.out{opacity:0;transform:translateY(8px)}
-.det h3{font-size:clamp(2.4rem,4.4vw,3.8rem)}
-.det .wd{color:var(--gold);margin-top:.5rem;font-size:.95rem}
-.det .ds{margin-top:1.1rem;max-width:28rem;color:#d4cab6}
-.det .sz{margin-top:1.1rem;color:var(--mute);font-size:.88rem}
-.det .acts{margin-top:1.6rem}
-.hintd{margin-top:1.6rem;font-size:.82rem;color:var(--mute)}
-.pick .stage{touch-action:pan-y;cursor:grab}
-.pick .stage:active{cursor:grabbing}
-.no3d .pick .fb{opacity:0;transition:opacity .5s}
-.no3d .pick .fb.on{opacity:1}
-/* photos */
-.boxes{padding-block:clamp(5rem,12vw,10rem) clamp(4rem,8vw,7rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(1rem,3vw,3rem);align-items:start}
-.boxes .hd{grid-column:1/6;grid-row:1}
-.boxes h2{font-size:clamp(2.2rem,4.6vw,4.2rem);max-width:9ch}
-.boxes .hd p{margin-top:1.4rem;color:#d4cab6;max-width:24rem}
-.ph{overflow:hidden;position:relative}
-.ph img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.p1{grid-column:6/13;grid-row:1/3;aspect-ratio:1080/980}
-.p2{grid-column:1/6;grid-row:3;margin-top:clamp(-6rem,-8vw,-3rem);aspect-ratio:976/980}
-.cap{font-size:.84rem;color:var(--mute);margin-top:.8rem}
-.c2{grid-column:1/6;grid-row:4}
-.c1{grid-column:6/13;grid-row:3;align-self:start}
-/* marquee */
-.mq{overflow:hidden;border-block:1px solid var(--line);padding-block:clamp(1.4rem,3vw,2.4rem);white-space:nowrap}
-.mq div{display:inline-block;font:400 clamp(2.4rem,6vw,5.6rem)/1 "Bodoni Moda",Georgia,serif;will-change:transform}
-.mq span{display:inline-block;width:.18em;height:.18em;background:var(--gold);transform:rotate(45deg) translateY(-.2em);margin:0 .5em}
-/* wear */
-.wear{padding-block:clamp(5rem,11vw,9rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.4rem clamp(1rem,3vw,3rem)}
-.wear h2{grid-column:1/5;font-size:clamp(2.2rem,4.2vw,3.6rem)}
-.wear ul{grid-column:6/13;list-style:none}
-.wear li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.6rem;padding:1.6rem 0;border-top:1px solid var(--line)}
-.wear li:last-child{border-bottom:1px solid var(--line)}
-.wear b{font:400 1.45rem/1.2 "Bodoni Moda",Georgia,serif}
-.wear li p{color:#d4cab6}
-/* order */
-.order{position:relative;min-height:80vh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;padding-block:7rem;background:radial-gradient(50% 60% at 78% 55%,rgba(201,162,90,.13),transparent 70%)}
-.order .tx{grid-column:1/8}
-.order h2{font-size:clamp(3rem,8vw,7.2rem);line-height:.98}
-.order p{margin-top:1.5rem;max-width:28rem;color:#d4cab6}
-.order .em{margin-top:1.2rem;font-size:.9rem;color:var(--mute)}
-.order img{grid-column:9/13;width:100%;max-width:340px;justify-self:end;opacity:.95}
-footer{border-top:1px solid var(--line);padding-block:2.2rem calc(env(safe-area-inset-bottom,0px) + 2.2rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem}
-footer img{height:44px;width:auto}
-footer small{font-size:.78rem;color:var(--mute);letter-spacing:.06em}
-footer a{color:var(--gold);text-decoration:none}
-/* reveals: line mask, fade rise, image wipe, rule draw */
-.js .mask{display:block;overflow:hidden;padding-bottom:.08em}
-.js .mask>span{display:block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.75,.2,1)}
-.js .in .mask>span,.js .mask.in>span{transform:none}
-.js .up{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.75,.2,1)}
-.js .up.in{opacity:1;transform:none}
-.js .wipe::after{content:"";position:absolute;inset:-1px;background:var(--bg);transform-origin:top;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
-.js .wipe.in::after{transform:scaleY(0)}
-.js .wear li{transform-origin:left}
-.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
+#poster{position:absolute;max-width:none;transition:opacity .9s ease .2s;pointer-events:none}
+.gl-ready #poster{opacity:0}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--r) 18px var(--l);transition:transform .6s var(--e)}
+nav.away{transform:translateY(-110%)}
+nav img{height:44px;width:auto}
+nav div{display:flex;gap:clamp(18px,3vw,44px)}nav div:last-child{justify-content:flex-end}
+nav div a{font-size:.95rem;font-weight:400;text-decoration:none;padding:10px 0;letter-spacing:.02em;background:linear-gradient(var(--gold),var(--gold)) 100% 82%/0 1px no-repeat;transition:background-size .5s var(--e)}
+nav div a:hover{background-size:100% 1px;background-position:0 82%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 2.1rem;border:1px solid var(--gold);text-decoration:none;font-size:1rem;font-weight:400;letter-spacing:.02em;color:var(--ink);background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 0 no-repeat;transition:background-size .5s var(--e),color .35s}
+.btn:hover{background-size:100% 100%;color:#120c05}
+.ln{flex:none;white-space:nowrap;font-weight:400;text-decoration:none;padding:12px 0 6px;background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% 1px no-repeat;transition:background-size .5s var(--e)}
+.ln:hover{background-size:0 1px;background-position:100% 100%}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:clip}
+#heroStage{position:absolute;inset:72px 0 0;cursor:grab;touch-action:pan-y}
+.hero .foot{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(24px,5vh,52px));display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;pointer-events:none}
+.hero .foot>*{pointer-events:auto}
+.hero .foot p{max-width:19rem;color:var(--soft)}
+.hd{display:none}
+
+.pick{position:relative;height:calc(100vh + 150vh);height:calc(100svh + 150vh)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
+#pickStage{position:absolute;inset:64px 0 0;cursor:grab;touch-action:pan-y}
+.turning,.turning *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.side{position:absolute;left:var(--l);bottom:clamp(28px,7vh,72px);width:min(23rem,30vw);z-index:2;transition:opacity .6s}
+.tabs{display:flex;gap:1.8rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.tab{position:relative;background:none;border:0;color:var(--mute);font:400 1.45rem/1 Italiana,Georgia,serif;padding:1rem 0;cursor:pointer;transition:color .4s;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .7s var(--e)}
+.tab[aria-pressed=true]{color:var(--ink)}.tab[aria-pressed=true]::after{transform:none;transform-origin:left}
+.det{display:grid}.det>div{grid-area:1/1;transition:opacity .5s,transform .8s var(--e),visibility .5s}
+.det>div:not(.on){opacity:0;visibility:hidden;transform:translateY(14px)}
+.det .wd{color:var(--gold);font-weight:400}
+.det .ds{color:var(--soft);margin:.5rem 0 1.5rem}
+.tip{position:absolute;right:var(--r);bottom:clamp(28px,7vh,72px);color:var(--mute);font-size:.95rem;max-width:13rem;text-align:right}
+
+.duo{display:flex;height:max(100vh,640px);background:var(--bg);gap:1px}
+.duo figure{position:relative;flex:1;overflow:hidden;transition:flex-grow 1.2s var(--e);clip-path:inset(0)}
+.duo img{position:absolute;inset:-5% 0;width:100%;height:110%;object-fit:cover;will-change:transform}
+.duo figure:last-child img{object-position:92% 50%}
+.duo figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(6,5,5,.82));pointer-events:none}
+.duo figcaption{position:absolute;z-index:1;left:clamp(20px,3vw,44px);right:20px;bottom:clamp(24px,4vh,44px)}
+.duo b{display:block;font:400 clamp(1.8rem,2.6vw,2.6rem)/1.1 Italiana,Georgia,serif}
+.duo span{color:var(--soft)}
+@media(hover:hover){.duo figure:hover{flex-grow:1.32}}
+
+.boxed{position:relative;height:125vh;min-height:760px}
+#boxStage{position:absolute;right:0;top:12%;width:66%;height:80%}
+.boxed .tx{position:absolute;left:var(--l);top:50%;transform:translateY(-50%);width:min(31rem,36vw)}.boxed p{max-width:24rem}.boxed h2{font-size:clamp(2.3rem,4.3vw,4.2rem)}
+.boxed p{color:var(--soft);margin-top:1.4rem}
+
+.wear{padding-block:clamp(6rem,16vh,11rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3rem}
+.wear .in{grid-column:2}
+.wear dl{margin-top:3rem;border-bottom:1px solid var(--line)}
+.wear dl>div{border-top:1px solid var(--line);padding:1.7rem 0 1.8rem;display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1.5rem}
+.wear dt{font:400 1.5rem/1.25 Italiana,Georgia,serif}
+.wear dd{color:var(--soft)}
+
+.order{position:relative;min-height:max(100vh,680px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}
+#orderStage{position:absolute;right:0;top:9%;width:50%;height:84%;cursor:grab;touch-action:pan-y}
+.order h2{font-size:clamp(2.9rem,6.6vw,6.4rem)}
+.order .lead{color:var(--soft);max-width:27rem;margin:1.5rem 0 2.2rem}
+fieldset{border:0;margin-bottom:2rem;max-width:30rem}
+legend{color:var(--mute);margin-bottom:.4rem}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--mute);transition:color .4s}
+.opt b{font:400 1.7rem/1.1 Italiana,Georgia,serif}
+.opt input{position:absolute;opacity:0}
+.opt:has(:checked){color:var(--ink);border-color:var(--gold)}
+.opt:has(:focus-visible){outline:1px solid var(--gold);outline-offset:4px}
+.order .em{margin-top:1.3rem;color:var(--mute);font-size:.98rem}
+
+footer{border-top:1px solid var(--line);padding-block:2.4rem calc(env(safe-area-inset-bottom,0px) + 2.4rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem;color:var(--mute);font-size:.95rem;background:linear-gradient(transparent,rgba(6,5,5,.8))}
+footer img{height:52px;width:auto}
+
+/* headings are uncovered line by line */
+.js .ri>span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.js .ri>span>i{display:block;font-style:normal;transform:translateY(128%);transition:transform 1.3s var(--e)}
+.js .ri>span:nth-child(2)>i{transition-delay:.12s}
+.js .ri.on>span>i{transform:none}
+.fade{transition:opacity 1.4s ease}.js .hero .foot>*{opacity:0;transition:opacity 1.4s ease .9s}.js.go .hero .foot>*{opacity:1}
+
+.no3d #gl,.no3d #poster,.no3d .tip{display:none}
+.no3d .hd{display:block;position:absolute;top:18%;left:0;right:0;text-align:center;font:400 13vw/1 Italiana,Georgia,serif;color:var(--gold)}
+.no3d #heroStage,.no3d #orderStage{background:url(img/bottle.webp) center/contain no-repeat}
+.no3d #pickStage{background:url(img/temptation.jpg) 72% 50%/auto 70% no-repeat}.no3d .s1 #pickStage{background-image:url(img/after-dark.jpg)}
+.no3d #boxStage{background:url(img/temptation.jpg) center/contain no-repeat}
+
 @media(max-width:820px){
- nav .mk img{height:32px}
- nav .ln a.x{display:none}
- .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(70% 38% at 50% 30%,rgba(201,162,90,.17),transparent 72%)}
- .hero .stage{grid-row:1;min-height:46svh}
- .poster{top:52%;height:89%;max-width:64%}
- .hero .tx{grid-row:2;padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 3rem)}
- .hero h1{font-size:clamp(2.4rem,10.5vw,3.4rem)}
- .hero p{font-size:1rem;margin-top:1.1rem}
- .acts{margin-top:1.6rem;gap:1rem 1.6rem}
- .pick{height:calc(100svh + 110vh)}
- .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;padding-top:76px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 1.2rem)}
- .pin .side{display:contents}
- .pin h2{grid-row:1;font-size:1.7rem}
- .pick .stage{grid-row:2}
- .pin .lo{grid-row:3}
- .tabs{margin:.4rem 0 1rem;gap:1.6rem}
- .tab{font-size:1.1rem;padding:.8rem 0}
- .det h3{font-size:2rem}
- .det .wd{margin-top:.25rem;font-size:.88rem}
- .det .ds{margin-top:.6rem;font-size:.94rem;line-height:1.55}
- .det .sz{display:none}
- .det .acts{margin-top:1rem}
- .hintd{display:none}
- .boxes{grid-template-columns:minmax(0,1fr);gap:0}
- .boxes .hd,.p1,.p2,.c1,.c2{grid-column:1;grid-row:auto}
- .p1{margin-top:2.6rem}
- .p2{margin-top:2.4rem;width:82%;justify-self:end}
- .c2{width:82%;justify-self:end}
- .wear{grid-template-columns:minmax(0,1fr)}
- .wear h2,.wear ul{grid-column:1}
- .wear li{grid-template-columns:minmax(0,1fr);gap:.4rem}
- .order{grid-template-columns:minmax(0,1fr);min-height:auto;padding-block:5.5rem}
- .order .tx,.order img{grid-column:1}
- .order img{justify-self:start;max-width:200px;margin-top:3rem}
+ body{font-size:16.5px}
+ nav{padding-block:calc(env(safe-area-inset-top,0px) + 12px) 12px}nav img{height:36px}nav .x{display:none}
+ .hero{min-height:520px}#heroStage{inset:64px 0 128px}
+ .hero .foot{gap:1.2rem;bottom:calc(env(safe-area-inset-bottom,0px) + 26px)}.hero .foot p{font-size:1rem;line-height:1.5;max-width:12.4rem}
+ .pick{height:calc(100svh + 120vh)}
+ #pickStage{inset:60px 0 min(270px,42svh)}
+ .side{width:auto;right:var(--r);bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+ .tabs{margin-bottom:1rem}.tab{padding:.8rem 0;font-size:1.4rem}.det .ds{margin:.2rem 0 1rem;line-height:1.5;font-size:1rem}.btn{min-height:50px}
+ .det .btn{width:100%}.tip{display:none}
+ .duo{flex-direction:column;height:auto}.duo figure{flex:none;height:min(112vw,78svh)}.duo figure::after{background:linear-gradient(transparent 74%,rgba(6,5,5,.94))}.duo figcaption{bottom:16px;display:flex;justify-content:space-between;align-items:baseline}.duo b{font-size:1.4rem}
+ .boxed{height:auto;min-height:0;padding-top:7rem}.boxed .tx{position:static;transform:none;width:auto;padding-inline:var(--l) var(--r)}
+ #boxStage{position:relative;width:100%;height:min(120vw,72svh);top:0;margin-top:1rem}
+ .wear{grid-template-columns:minmax(0,1fr);padding-block:5rem}.wear .in{grid-column:1}.wear dl{margin-top:2rem}
+ .wear dl>div{grid-template-columns:minmax(0,1fr);gap:.35rem;padding:1.3rem 0}
+ .order{display:block;padding-bottom:5rem}#orderStage{position:relative;width:100%;height:min(125vw,74svh);top:0}
+ .order .btn{width:100%}
 }
-@media(max-height:640px) and (max-width:820px){.det .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pin h2{font-size:1.4rem}}
-@media(prefers-reduced-motion:reduce){.js .mask>span,.js .up{transition:none;transform:none;opacity:1}.js .wipe::after{display:none}}
+@media(max-width:820px) and (max-height:680px){.det .ds{display:none}.det .wd{margin-bottom:.9rem}#pickStage{bottom:210px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
-
-<nav id="nav">
- <a class="mk" href="#top" aria-label="Oud Amore, back to top"><img src="img/monogram.png" alt="Oud Amore"></a>
- <div class="ln"><a href="#scents">Scents</a><a class="x" href="#boxes">The box</a><a href="#order">Order</a></div>
+<nav id="nav" aria-label="Main">
+ <div><a href="#scents">Scents</a><a class="x" href="#boxed">The box</a></div>
+ <a href="#top" aria-label="Oud Amore, back to top"><img src="img/monogram.png" width="304" height="262" alt=""></a>
+ <div><a class="x" href="#wear">How to wear</a><a href="#order">Order</a></div>
 </nav>
-
 <main id="top">
-<header class="hero w">
- <div class="tx">
-  <h1 class="rv"><span class="mask"><span>Oud, in black</span></span><span class="mask"><span>and gold.</span></span></h1>
-  <p class="rv up d2">Temptation and After Dark, two eau de parfums in 100 ml bottles. Fresh citrus for the day, smoky oud for the night.</p>
-  <div class="acts rv up d3"><a class="btn" href="#scents">Choose your scent</a><a class="ul" href="#order">Order</a></div>
- </div>
- <div class="stage" id="heroStage"><img class="poster" src="img/bottle.png" alt="" fetchpriority="high" decoding="async"><img class="fb" src="img/temptation.jpg" alt="Oud Amore Temptation bottle and gift box"></div>
+<header class="hero">
+ <h1 class="sr">Oud Amore</h1><p class="hd" aria-hidden="true">Oud Amore</p>
+ <div id="heroStage" data-turn></div>
+ <img id="poster" src="img/bottle.webp" alt="" fetchpriority="high">
+ <div class="foot w"><p>Two eau de parfums. Temptation for the day, After Dark for the night.</p><a class="ln" href="#scents">Choose your scent</a></div>
 </header>
 
-<section class="pick" id="scents">
- <div class="pin w" id="pin">
+<section class="pick" id="scents" aria-label="Choose your scent">
+ <div class="pin" id="pin">
+  <div id="pickStage" data-turn></div>
   <div class="side">
-   <h2 class="rv"><span class="mask"><span>Choose your scent.</span></span></h2>
-   <div class="lo">
-    <div class="tabs" role="group" aria-label="Scents">
-     <button class="tab" data-i="0" aria-pressed="true">Temptation</button>
-     <button class="tab" data-i="1" aria-pressed="false">After Dark</button>
-    </div>
-    <div class="det" id="det" aria-live="polite">
-     <h3 id="dn">Temptation</h3>
-     <p class="wd" id="dw">Fresh, citrus and sophisticated.</p>
-     <p class="ds" id="dd">Bright citrus peel up front, settling into a smooth, polished finish. The one for daytime, work and first impressions.</p>
-     <p class="sz">Eau de parfum, 100 ml, in a black and gold gift box.</p>
-     <div class="acts"><a class="btn" id="db" href="#order">Order Temptation</a></div>
-    </div>
-    <p class="hintd">Drag the bottle to turn it.</p>
+   <div class="tabs" role="group" aria-label="Scents"><button class="tab" data-i="0" aria-pressed="true">Temptation</button><button class="tab" data-i="1" aria-pressed="false">After Dark</button></div>
+   <div class="det">
+    <div class="on"><h2 class="sr">Temptation</h2><p class="wd">Fresh, citrus, sophisticated</p><p class="ds">Bright citrus peel up front, settling into a smooth, polished finish. The one for daytime, work and first impressions.</p><a class="btn" href="#order">Order Temptation</a></div>
+    <div><h2 class="sr">After Dark</h2><p class="wd">Dark, oud, smoky</p><p class="ds">Smoky oud that deepens as the evening goes on. Richer and warmer than Temptation, and made for the night.</p><a class="btn" href="#order">Order After Dark</a></div>
    </div>
   </div>
-  <div class="stage" id="pickStage">
-   <img class="fb on" data-i="0" src="img/temptation.jpg" alt="Temptation bottle and box">
-   <img class="fb" data-i="1" src="img/after-dark.jpg" alt="After Dark bottle and box">
-  </div>
+  <p class="tip">Drag the bottle to turn it</p>
  </div>
 </section>
 
-<section class="boxes w" id="boxes">
- <div class="hd"><h2 class="rv"><span class="mask"><span>Each one</span></span><span class="mask"><span>comes boxed.</span></span></h2>
-  <p class="rv up d1">A black and gold box with the monogram on the front, ready to give as it is.</p></div>
- <figure class="ph p1 rv wipe"><img data-sp=".06" src="img/temptation.jpg" alt="Temptation eau de parfum, 100 ml bottle beside its black and gold box, with a twist of orange peel" loading="lazy"></figure>
- <p class="cap c1 rv up">Temptation, with a twist of citrus peel.</p>
- <figure class="ph p2 rv wipe"><img data-sp=".1" src="img/after-dark.jpg" alt="After Dark eau de parfum, 100 ml bottle beside its box, with pieces of oud wood" loading="lazy"></figure>
- <p class="cap c2 rv up">After Dark, with pieces of oud wood.</p>
+<section class="duo" aria-label="The two scents">
+ <figure><img data-p src="img/temptation.jpg" width="1080" height="980" alt="Temptation bottle beside its black and gold box, with a twist of orange peel" loading="lazy"><figcaption><b>Citrus peel</b><span>Temptation</span></figcaption></figure>
+ <figure><img data-p src="img/after-dark.jpg" width="976" height="980" alt="After Dark bottle beside its black and copper box, with pieces of oud wood" loading="lazy"><figcaption><b>Oud wood</b><span>After Dark</span></figcaption></figure>
 </section>
 
-<div class="mq" aria-hidden="true"><div id="mq">Temptation by day<span></span>After Dark by night<span></span>Temptation by day<span></span>After Dark by night<span></span>Temptation by day<span></span>After Dark by night<span></span></div></div>
-
-<section class="wear w" id="wear">
- <h2 class="rv"><span class="mask"><span>How to wear it.</span></span></h2>
- <ul>
-  <li class="rv up"><b>On the skin</b><p>One spray on each wrist and one on the neck. Let it dry on its own; rubbing flattens the opening.</p></li>
-  <li class="rv up d1"><b>On clothes</b><p>A spray on a scarf or collar keeps it with you for longer, because fabric holds scent well.</p></li>
-  <li class="rv up d2"><b>Between wears</b><p>Keep the bottle in its box, away from sunlight and heat, so the scent stays as it was made.</p></li>
- </ul>
+<section class="boxed" id="boxed">
+ <div class="tx"><h2 class="ri"><span><i>Boxed in black</i></span><span><i>and gold</i></span></h2><p>Every 100 ml bottle comes in its own box with the monogram on the front, ready to give as it is.</p></div>
+ <div id="boxStage"></div>
 </section>
+
+<section class="wear w" id="wear"><div class="in">
+ <h2 class="ri"><span><i>How to wear it</i></span></h2>
+ <dl><div><dt>On the skin</dt><dd>One spray on each wrist and one on the neck. Let it dry on its own, because rubbing flattens the opening.</dd></div>
+ <div><dt>On clothes</dt><dd>A spray on a scarf or collar keeps it with you for longer. Fabric holds scent well.</dd></div>
+ <div><dt>Between wears</dt><dd>Keep the bottle in its box, away from sunlight and heat, so the scent stays as it was made.</dd></div></dl>
+</div></section>
 
 <section class="order w" id="order">
- <div class="tx">
-  <h2 class="rv"><span class="mask"><span>Order</span></span><span class="mask"><span>a bottle.</span></span></h2>
-  <p class="rv up d1">For yourself, or boxed as a gift. Send a message with the scent you want and we will get back to you.</p>
-  <div class="acts rv up d2"><a class="btn" href="mailto:hello@oudamore.co.uk?subject=Oud%20Amore%20order">Email to order</a></div>
-  <p class="em rv up d3">hello@oudamore.co.uk</p>
- </div>
- <img class="rv up d2" src="img/logo.png" alt="Oud Amore logo" loading="lazy">
+ <div id="orderStage" data-turn></div>
+ <div class="tx" style="position:relative;z-index:1"><h2 class="ri"><span><i>Make it</i></span><span><i>yours</i></span></h2>
+ <p class="lead">For yourself, or boxed as a gift. Pick a scent, send us a message and we’ll reply with everything you need.</p>
+ <fieldset><legend>Your scent</legend>
+  <label class="opt"><input type="radio" name="s" value="0" checked><b>Temptation</b><span>100 ml</span></label>
+  <label class="opt"><input type="radio" name="s" value="1"><b>After Dark</b><span>100 ml</span></label></fieldset>
+ <a class="btn" id="mail" href="mailto:hello@oudamore.co.uk?subject=Order%3A%20Temptation">Order Temptation</a>
+ <p class="em">hello@oudamore.co.uk</p></div>
 </section>
 </main>
+<footer class="w"><img src="img/logo.png" width="611" height="327" alt="Oud Amore" loading="lazy"><span>© 2026 Oud Amore</span><a href="https://sitepilots.co.uk">Website by SitePilots</a></footer>
 
-<footer class="w">
- <img src="img/logo.png" alt="Oud Amore" loading="lazy">
- <small>© 2026 Oud Amore</small>
- <small><a href="https://sitepilots.co.uk">Website by SitePilots</a></small>
-</footer>
-
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="lenis.min.js" defer></script>
+<script src="engine.js?v=2"></script><script src="art.js?v=2"></script><script src="scene.js?v=2"></script>
 <script>
-{
-const $=s=>document.querySelector(s);
-const SC=[
- {n:"Temptation",w:"Fresh, citrus and sophisticated.",d:"Bright citrus peel up front, settling into a smooth, polished finish. The one for daytime, work and first impressions."},
- {n:"After Dark",w:"Dark, oud and smoky.",d:"Smoky oud that deepens as the evening goes on. Richer and warmer than Temptation, and made for the night."}];
-window.OA={sel:0,listeners:[]};
-const tabs=[...document.querySelectorAll('.tab')],det=$('#det'),fbs=[...document.querySelectorAll('#pickStage .fb')];
-let swapT;
-OA.select=i=>{
- if(i===OA.sel)return;OA.sel=i;
- tabs.forEach(t=>t.setAttribute('aria-pressed',+t.dataset.i===i));
- fbs.forEach(f=>f.classList.toggle('on',+f.dataset.i===i));
- det.classList.add('out');clearTimeout(swapT);
- swapT=setTimeout(()=>{const s=SC[i];$('#dn').textContent=s.n;$('#dw').textContent=s.w;$('#dd').textContent=s.d;$('#db').textContent='Order '+s.n;det.classList.remove('out')},300);
- OA.listeners.forEach(f=>f(i));
-};
-tabs.forEach(t=>t.addEventListener('click',()=>{OA.manual=performance.now();OA.select(+t.dataset.i)}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const nav=$('#nav'),mq=$('#mq'),par=[...document.querySelectorAll('[data-sp]')];
-let L={};
-OA.measure=()=>{
- const sy=scrollY,R=e=>e.getBoundingClientRect();
- L.W=innerWidth;L.H=innerHeight;
- const pick=$('#scents'),pin=$('#pin');
- L.pickTop=R(pick).top+sy;L.pinLen=pick.offsetHeight-pin.offsetHeight;
- const hs=R($('#heroStage')),ps=R($('#pickStage')),pp=R(pin);
- L.hero={x:hs.left,y:hs.top+sy,w:hs.width,h:hs.height};
- L.stage={x:ps.left-pp.left,y:ps.top-pp.top,w:ps.width,h:ps.height};
- L.mqTop=R(mq.parentElement).top+sy;
- L.par=par.map(el=>{const r=R(el.parentElement);return{el,top:r.top+sy,h:r.height,sp:+el.dataset.sp}});
- OA.L=L;
-};
-let ticking=false,lastHalf=-1;
-function dom(){
- ticking=false;const sy=scrollY,H=L.H;
- nav.classList.toggle('solid',sy>30);
- mq.style.transform=`translate3d(${-((sy-L.mqTop+H)*.35)}px,0,0)`;
- for(const p of L.par){const rel=p.top+p.h/2-(sy+H/2);if(Math.abs(rel)<H*1.5)p.el.style.transform=`translate3d(0,${rel*-p.sp}px,0) scale(1.14)`}
- const pr=(sy-L.pickTop)/Math.max(1,L.pinLen);
- if(pr>-.05&&pr<1.05){const half=pr<.5?0:1;if(half!==lastHalf){lastHalf=half;if(!OA.manual||performance.now()-OA.manual>1500)OA.select(half)}}else lastHalf=-1;
-}
-addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(dom)}},{passive:true});
-let rw=innerWidth,rh=innerHeight;
-addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(innerHeight-rh)>160){rw=innerWidth;rh=innerHeight;OA.measure();dom();OA.onResize&&OA.onResize()}});
-OA.measure();dom();
-addEventListener('load',()=>{OA.measure();dom()});
-document.fonts&&document.fonts.ready.then(()=>{OA.measure();dom()});
-}
-</script>
-<script type="module">
-const fail=()=>document.documentElement.classList.add('no3d');
-let THREE,RB;
-try{
- const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0;
- THREE=await import('three');RB=(await import('three/addons/geometries/RoundedBoxGeometry.js')).RoundedBoxGeometry;
-}catch(e){fail()}
-if(THREE)try{start()}catch(e){console.warn(e);fail()}
-
-function start(){
-const T=THREE,cv=document.getElementById('gl'),OA=window.OA;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile=()=>innerWidth<=820;
-const POSTER=location.search.includes('poster');
-const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
-R.setClearColor(0,0);R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-const S=new T.Scene(),C=new T.PerspectiveCamera(30,1,.1,60);C.position.set(0,0,9);
-const FOVT=Math.tan(15*Math.PI/180);
-
-// studio environment: tall softboxes give the glass and cap their highlight lines
-{const E=new T.Scene();E.background=new T.Color(0x040302);
- const pan=(w,h,c,k,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
- pan(.45,9,0xfff1dc,3.4,-5,.5,2);pan(.5,9,0xffffff,5,4.2,0,2.6);pan(.35,9,0xffe8c4,4,2.2,0,-4.5);
- pan(5,3,0xffe2b0,2.2,0,6,1);pan(9,1.6,0xc98a34,2.6,0,-2.6,-5);pan(8,.8,0xffd9a0,.8,0,-4,3.5);
- const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.03).texture;pm.dispose()}
-
-// materials
-function glassMat(base,rim,glow){
- const m=new T.MeshPhysicalMaterial({color:0x000000,metalness:0,roughness:.03,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:2.6,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor});
- m.customProgramCacheKey=()=>'g'+base+rim+glow;
- m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <opaque_fragment>',
- `float fr=pow(1.0-abs(dot(normal,normalize(vViewPosition))),2.2);
-  vec3 col=outgoingLight+vec3(1.0,.86,.62)*fr*${glow};
-  gl_FragColor=vec4(col,clamp(${base}+fr*${rim},0.0,1.0));`)};
- return m}
-const gOut=glassMat('.04','.42','.14'),gIn=glassMat('.02','.32','.08'),gNeck=glassMat('.06','.38','.1');
-const gOutB=gOut.clone();gOutB.side=T.BackSide;gOutB.onBeforeCompile=gOut.onBeforeCompile;gOutB.customProgramCacheKey=gOut.customProgramCacheKey;
-const gInB=gIn.clone();gInB.side=T.BackSide;gInB.onBeforeCompile=gIn.onBeforeCompile;gInB.customProgramCacheKey=gIn.customProgramCacheKey;
-const gold=new T.MeshPhysicalMaterial({color:0xdcb262,metalness:1,roughness:.2,clearcoat:.4,envMapIntensity:1.6});
-const capM=new T.MeshPhysicalMaterial({color:0x060606,metalness:0,roughness:.14,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.5});
-const tubeM=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.16,depthWrite:false});
-
-function liquidMat(hex,emk){
- const u={uTime:{value:0},uTilt:{value:new T.Vector2()},uAmp:{value:0},uTop:{value:.56},uBot:{value:-.56}};
- const m=new T.MeshPhysicalMaterial({color:hex,roughness:.12,metalness:0,clearcoat:.6,clearcoatRoughness:.1,transparent:true,opacity:.84,emissive:hex,emissiveIntensity:emk,envMapIntensity:.9});
- m.customProgramCacheKey=()=>'liq';
- m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);
-  sh.vertexShader='uniform float uTime,uAmp,uTop,uBot;uniform vec2 uTilt;varying float vLy;\n'+sh.vertexShader
-  .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
-   float wN=smoothstep(uBot,uTop,position.y);wN*=wN;float rN=max(length(position.xz),1e-4);
-   float dW=uAmp*13.0*cos(rN*13.0-uTime*7.0)/rN;
-   vec3 tn=normalize(vec3(-(uTilt.x+dW*position.x),1.0,-(uTilt.y+dW*position.z)));
-   objectNormal=normalize(mix(objectNormal,tn,wN*step(.5,objectNormal.y)));`)
-  .replace('#include <begin_vertex>',`#include <begin_vertex>
-   float wg=smoothstep(uBot,uTop,position.y);wg*=wg;
-   transformed.y+=wg*(uTilt.x*position.x+uTilt.y*position.z+uAmp*sin(length(position.xz)*13.0-uTime*7.0));
-   vLy=(position.y-uBot)/(uTop-uBot);`);
-  sh.fragmentShader='varying float vLy;\n'+sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance*=mix(1.7,.55,clamp(vLy,0.,1.));')};
- m.userData.u=u;return m}
-
-// label texture, drawn like the printed label on the real bottle
-const mono=new Image();mono.src='img/monogram.png';
-function labelTex(name){
- const c=document.createElement('canvas');c.width=768;c.height=960;const x=c.getContext('2d');x.scale(1.5,1.5);
- const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=R.capabilities.getMaxAnisotropy();
- const sp=(s,y,size,w,track)=>{x.font=`${w} ${size}px Cinzel, "Trajan Pro", Georgia, serif`;const ch=[...s];let tot=0;const ws=ch.map(k=>{const v=x.measureText(k).width;tot+=v;return v});tot+=track*(ch.length-1);let px=256-tot/2;ch.forEach((k,i)=>{x.fillText(k,px,y);px+=ws[i]+track})};
- const draw=()=>{
-  x.fillStyle='#090807';x.fillRect(0,0,512,640);
-  const g=x.createLinearGradient(0,0,512,640);g.addColorStop(0,'#9c7330');g.addColorStop(.45,'#f3d891');g.addColorStop(.6,'#c99a48');g.addColorStop(1,'#8e6526');
-  x.strokeStyle=g;x.lineWidth=7;x.beginPath();x.roundRect(14,14,484,612,26);x.stroke();
-  x.lineWidth=1.6;x.beginPath();x.roundRect(30,30,452,580,18);x.stroke();
-  if(mono.naturalWidth){const mw=200,mh=mw*mono.naturalHeight/mono.naturalWidth;x.drawImage(mono,256-mw/2,88,mw,mh)}
-  x.fillStyle=g;x.textBaseline='alphabetic';
-  sp('OUD AMORE',318,36,600,5);
-  x.fillRect(176,350,160,1.6);x.save();x.translate(256,351);x.rotate(Math.PI/4);x.fillRect(-5,-5,10,10);x.restore();
-  sp(name.toUpperCase(),428,name.length>9?40:44,600,3);
-  sp('EAU DE PARFUM',478,20,600,4);
-  x.font='400 30px "Bodoni Moda", Georgia, serif';x.textAlign='center';x.fillText('100 ml',256,560);x.textAlign='left';
-  tx.needsUpdate=true};
- draw();Promise.race([document.fonts?Promise.all([document.fonts.load('600 40px Cinzel'),document.fonts.load('400 30px "Bodoni Moda"')]):0,new Promise(r=>setTimeout(r,2500))]).then(draw);mono.decode&&mono.decode().then(draw).catch(()=>{});
- return tx}
-
-const glowTex=(()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(128,32,0,128,32,128);g.addColorStop(0,'rgba(255,205,120,.9)');g.addColorStop(.35,'rgba(201,140,60,.35)');g.addColorStop(1,'rgba(0,0,0,0)');x.setTransform(1,0,0,.25,0,24);x.fillStyle=g;x.fillRect(0,0,256,256);return new T.CanvasTexture(c)})();
-
-const BH=2.39,BW=1.5;
-function bottle(name,liq,emk){
- const root=new T.Group(),spin=new T.Group();root.add(spin);
- const parts=new T.Group();parts.position.y=-.4;spin.add(parts);
- const ad=(geo,mat,ro,y=0,z=0)=>{const m=new T.Mesh(geo,mat);m.renderOrder=ro;m.position.set(0,y,z);parts.add(m);return m};
- const body=new RB(1.5,1.6,.8,6,.17),cav=new RB(1.24,1.28,.56,6,.11);
- ad(body,gOutB,1);ad(cav,gInB,2,.06);
- ad(new T.CylinderGeometry(.012,.012,1.3,8),tubeM,3,.17);
- const lm=liquidMat(liq,emk);ad(new RB(1.22,1.12,.54,10,.1),lm,4,-.02);
- ad(cav,gIn,5,.06);ad(body,gOut,6);
- ad(new T.CylinderGeometry(.19,.21,.12,40),gNeck,6,.85);
- ad(new T.BoxGeometry(1.26,.13,.6),new T.MeshBasicMaterial({color:liq,transparent:true,opacity:.22,blending:T.AdditiveBlending,depthWrite:false}),3,-.66);
- ad(new T.CylinderGeometry(.27,.27,.1,48),gold,0,.94);
- ad(new T.CylinderGeometry(.3,.3,.018,48),gold,0,.99);
- ad(new RB(.62,.6,.56,4,.06),capM,0,1.29);
- const lab=new T.MeshPhysicalMaterial({map:labelTex(name),emissiveMap:null,roughness:.38,clearcoat:.8,clearcoatRoughness:.08,envMapIntensity:.7,emissive:0xffffff,emissiveIntensity:0});
- lab.emissiveMap=lab.map;lab.emissiveIntensity=.42;
- ad(new T.PlaneGeometry(.88,1.1),lab,0,0,.404);
- const back=ad(new T.PlaneGeometry(.88,1.1),new T.MeshBasicMaterial({color:0x050505}),0,0,.396);back.rotation.y=Math.PI;
- const gl=new T.Mesh(new T.PlaneGeometry(3.2,.8),new T.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.55,blending:T.AdditiveBlending,depthWrite:false}));
- gl.position.set(0,-1.22,-.3);gl.renderOrder=-1;root.add(gl);
- S.add(root);
- return{root,spin,u:lm.userData.u,c:{x:0,y:0,z:0,s:1},role:0,ry:0,prev:null,tx:0,tz:0,vx:0,vz:0,amp:0,pry:0}}
-const B=[bottle('Temptation',0xe6c47c,.32),bottle('After Dark',0x8a3f0c,.42)];
-
-// gold dust
-const N=110,pa=new Float32Array(N*3),ph=new Float32Array(N);
-for(let i=0;i<N;i++){pa[i*3]=(Math.random()-.5)*14;pa[i*3+1]=(Math.random()-.5)*9;pa[i*3+2]=-Math.random()*5;ph[i]=Math.random()*6.28}
-const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pa,3));pg.setAttribute('ph',new T.BufferAttribute(ph,1));
-const pu={uTime:{value:0},uScroll:{value:0},uPR:{value:1}};
-const dust=new T.Points(pg,new T.ShaderMaterial({uniforms:pu,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
- vertexShader:`attribute float ph;uniform float uTime,uScroll,uPR;varying float vA;void main(){vec3 p=position;p.y=mod(p.y+uTime*.08+uScroll*1.6+4.5,9.0)-4.5;p.x+=sin(uTime*.3+ph)*.15;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPR*(14.0/-mv.z);vA=.35+.65*(.5+.5*sin(uTime*1.4+ph*3.));}`,
- fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(1.,.8,.48,(1.-d*2.)*vA*.55);}`}));
-dust.renderOrder=-2;S.add(dust);
-
-let W=0,H=0;
-function size(){W=innerWidth;H=innerHeight;const pr=Math.min(devicePixelRatio||1,mobile()?1.6:1.8);R.setPixelRatio(pr);pu.uPR.value=pr;R.setSize(W,cv.clientHeight||H,false);C.aspect=W/(cv.clientHeight||H);C.updateProjectionMatrix()}
-size();OA.onResize=size;
-
-// px rect target -> world placement at depth z
-function place(cx,cy,ph,pw,z){const vh=cv.clientHeight||H,D=C.position.z-z,hh=FOVT*D,hw=hh*C.aspect;
- return{x:(cx/W*2-1)*hw,y:-(cy/vh*2-1)*hh,z,s:Math.min(ph/vh*2*hh/BH,pw/W*2*hw/BW)}}
-const mix=(a,b,k)=>a+(b-a)*k,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-const lerpP=(a,b,k)=>({x:mix(a.x,b.x,k),y:mix(a.y,b.y,k),z:mix(a.z,b.z,k),s:mix(a.s,b.s,k)});
-
-// drag to turn, tap to choose
-let drag=0,dragV=0,down=null;
-const st=document.getElementById('pickStage');
-st.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now(),moved:false,lx:e.clientX}});
-addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.lx;down.lx=e.clientX;if(Math.abs(e.clientX-down.x)>6)down.moved=true;drag+=dx*.012;dragV=dx*.012});
-addEventListener('pointerup',e=>{if(!down)return;
- if(!down.moved&&Math.abs(e.clientY-down.y)<8){const L=OA.L,r=st.getBoundingClientRect(),px=(e.clientX-r.left)/r.width;const back=OA.sel===0?1:0;
-  if(px>.66){OA.manual=performance.now();OA.select(back)}}
- down=null});
-addEventListener('pointercancel',()=>down=null);
-OA.listeners.push(i=>{B[i].vx+=3;B[i].vz+=1.5});
-
-let sm=scrollY,t=0,last=performance.now(),shown=false,mx=0,my=0,cmx=0,cmy=0;
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}},{passive:true});
-
-function frame(now){
- requestAnimationFrame(frame);
- const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;t+=(RM||POSTER)?0:dt;
- const L=OA.L;if(!L)return;
- const ky=1-Math.exp(-dt*(RM?60:13));sm+=(scrollY-sm)*ky;if(Math.abs(scrollY-sm)<.3)sm=scrollY;
- const pinEnd=L.pickTop+L.pinLen,active=sm<pinEnd+H*1.15;
- if(!active){if(cv.style.visibility!=='hidden')cv.style.visibility='hidden';return}
- if(cv.style.visibility==='hidden')cv.style.visibility='visible';
- const M=mobile(),st=L.stage,hr=L.hero;
- const fl=ease(cl(sm/Math.max(1,L.pickTop),0,1));
- const up=Math.max(0,sm-pinEnd);
- const front=place(st.x+st.w*(M?.34:.4),st.y+st.h*.53-up,st.h*(M?.84:.76),st.w*(M?.5:.46),0);
- const back=place(st.x+st.w*(M?.8:.82),st.y+st.h*.47-up,st.h*(M?.84:.76)*.66,st.w*(M?.5:.46)*.66,-1.2);
- const hero=place(hr.x+hr.w*.5,hr.y+hr.h*(M?.52:.5),hr.h*(M?.82:.7),hr.w*(M?.56:.5),0);
- const off=place(W*1.3,st.y+st.h*.47-up,st.h*(M?.84:.76)*.66,st.w*(M?.5:.46)*.66,-1.2);
- const kr=1-Math.exp(-dt*5.5);
- drag*=down?1:Math.exp(-dt*3.2);
- cmx+=(mx-cmx)*(1-Math.exp(-dt*3));cmy+=(my-cmy)*(1-Math.exp(-dt*3));
- C.position.x=cmx*.35;C.position.y=-cmy*.25;C.lookAt(0,0,0);
- B.forEach((b,i)=>{
-  b.role+=((OA.sel===i?1:0)-b.role)*kr;
-  const slot=lerpP(back,front,b.role);let p,ry;
-  const idleF=Math.sin(t*.55+i)*.3+(OA.sel===i?drag:0),idleB=-.55+Math.sin(t*.4+i*2)*.12;
-  const sry=mix(idleB,idleF,b.role);
-  if(i===0){
-   const heroRy=-.32+Math.sin(t*.45)*.22;
-   p=lerpP(hero,slot,fl);
-   p.x+=Math.sin(fl*Math.PI)*(M?.25:-.9);p.z+=Math.sin(fl*Math.PI)*1.2;
-   ry=mix(heroRy,sry,fl)+(RM?0:fl*Math.PI*2);
-  }else{
-   const e2=ease(cl((fl-.35)/.65,0,1));p=lerpP(off,slot,e2);ry=mix(-2,sry,e2)}
-  const c=b.c;c.x=p.x;c.y=p.y;c.z=p.z;c.s=p.s;
-  b.root.position.set(c.x,c.y+Math.sin(t*1.1+i*1.7)*.025*c.s,c.z);b.root.scale.setScalar(c.s);
-  b.spin.rotation.set(.06,ry,Math.sin(t*.7+i)*.015);
-  // liquid: spring driven by the bottle's own acceleration and spin
-  if(!b.prev)b.prev={x:c.x,y:c.y,vx:0,vy:0};
-  const vx=(c.x-b.prev.x)/dt,vy=(c.y-b.prev.y)/dt,ax=cl((vx-b.prev.vx)/dt,-40,40),ay=cl((vy-b.prev.vy)/dt,-40,40);
-  b.prev={x:c.x,y:c.y,vx,vy};const w=(ry-b.pry)/dt;b.pry=ry;
-  b.vx+=(60*(cl(-ax*.012,-.22,.22)-b.tx)-4.2*b.vx)*dt;b.tx+=b.vx*dt;
-  b.vz+=(60*(cl(ay*.006,-.15,.15)-b.tz)-4.2*b.vz)*dt;b.tz+=b.vz*dt;
-  b.amp=Math.min(.03,b.amp+(Math.abs(b.vx)+Math.abs(b.vz)+Math.abs(w)*.3)*.0009*60*dt)*Math.exp(-1.6*dt);
-  const cs=Math.cos(ry),sn=Math.sin(ry);
-  b.u.uTilt.value.set(b.tx*cs+b.tz*sn,-b.tx*sn+b.tz*cs);b.u.uAmp.value=b.amp+.002;b.u.uTime.value=t;
- });
- pu.uTime.value=t;pu.uScroll.value=sm/H;
- if(M&&shown){const o=1-.7*Math.sin(Math.PI*fl);if(Math.abs(o-(+cv.style.opacity||1))>.01)cv.style.opacity=o.toFixed(3)}else if(shown&&cv.style.opacity)cv.style.opacity='';
- if(POSTER){dust.visible=false}
- R.render(S,C);
- if(!shown&&!OA.fading){OA.fading=1;requestAnimationFrame(()=>{cv.classList.add('on');document.documentElement.classList.add('gl-ready')});setTimeout(()=>{cv.style.transition='none';shown=true},1300)}
-}
-requestAnimationFrame(frame);
-}
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],OA=window.OA,N=['Temptation','After Dark'];
+OA.poster();addEventListener('load',OA.poster);requestAnimationFrame(()=>document.documentElement.classList.add('go'));
+const tabs=$$('.tab'),det=$$('.det>div'),rad=$$('[name=s]'),mail=$('#mail');
+OA.select=i=>{if(i===OA.sel)return;OA.sel=i;
+ tabs.forEach((t,k)=>t.setAttribute('aria-pressed',k===i));det.forEach((d,k)=>d.classList.toggle('on',k===i));$('#pin').classList.toggle('s1',i===1);
+ rad[i].checked=true;mail.textContent='Order '+N[i];mail.href='mailto:hello@oudamore.co.uk?subject='+encodeURIComponent('Order: '+N[i]);OA.listeners.forEach(f=>f(i))};
+const pick=i=>{OA.manual=performance.now();OA.select(i)};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>pick(i)));rad.forEach((r,i)=>r.addEventListener('change',()=>pick(i)));
+$$('.det .btn').forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const el=$(a.getAttribute('href'));if(!el)return;e.preventDefault();
+ const y=el.getBoundingClientRect().top+scrollY;if(OA.lenis)OA.lenis.scrollTo(y,{duration:1.8});else scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.35});$$('.ri').forEach(e=>io.observe(e));
+const foot=$('.hero .foot'),nav=$('#nav'),par=$$('[data-p]'),sec=$('#scents'),pin=$('#pin');let py=0,half=-1,q=false;
+const on=()=>{q=false;const y=scrollY,H=innerHeight;
+ nav.classList.toggle('away',y>H*.6&&y>py+2);if(Math.abs(y-py)>2)py=y;
+ if(y<H)foot.style.opacity=Math.max(0,1-y/(H*.3)).toFixed(3);
+ for(const p of par){const r=p.parentElement.getBoundingClientRect();if(r.bottom>-50&&r.top<H+50)p.style.transform=`translate3d(0,${((r.top+r.height/2-H/2)/H*-3.6).toFixed(2)}%,0)`}
+ const t=sec.getBoundingClientRect().top,k=-t/(sec.offsetHeight-pin.offsetHeight);
+ if(k>-.1&&k<1.02){const h=k<.5?0:1;if(h!==half){half=h;if(performance.now()-OA.manual>1200)OA.select(h)}}else half=-1};
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(on)}},{passive:true});on()})();
 </script>
 </body>
 </html>
