@@ -7,7 +7,8 @@ var HEAD = ['Time (UK)', 'Code', 'Came from', 'Keyword', 'Match', 'Device', 'Sec
 var MAX = 20000;
 
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), v = ss.getSheetByName('Visits') || ss.insertSheet('Visits');
+  var ss = SpreadsheetApp.getActiveSpreadsheet(); ss.setSpreadsheetTimeZone('Europe/London'); ss.setSpreadsheetLocale('en_GB'); ss.rename('SitePilots visit log');
+  var v = ss.getSheetByName('Visits') || ss.insertSheet('Visits');
   v.getRange(1, 1, 1, HEAD.length).setValues([HEAD]).setFontWeight('bold').setBackground('#ffdf6b').setWrap(true); v.setFrozenRows(1); v.setFrozenColumns(2);
   v.getRange('A:A').setNumberFormat('ddd d mmm, HH:mm');
   var s = ss.getSheetByName('Summary') || ss.insertSheet('Summary', 0); s.clear();
